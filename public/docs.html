@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 API文档 - 中文诗词API</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --border-color: #ddd;
+            --code-bg: #282c34;
+            --sidebar-width: 280px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: #f8f9fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* 侧边栏 */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary-color);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            font-family: 'Ma Shan Zheng', cursive;
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .nav-list {
+            padding: 1rem 0;
+        }
+        
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .nav-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.5rem 1.5rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: bold;
+        }
+        
+        .nav-item {
+            padding: 0.6rem 1.5rem;
+            display: block;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--secondary-color);
+        }
+        
+        .nav-item.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left-color: var(--accent-color);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            margin-right: 10px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: auto;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+            max-width: calc(100% - var(--sidebar-width));
+        }
+        
+        /* 文档头部 */
+        .doc-header {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .doc-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+        
+        .doc-header .version {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .doc-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+        }
+        
+        .quick-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-card {
+            background: var(--light-color);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .info-card h4 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+        
+        .info-card p {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        /* 文档内容 */
+        .doc-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--secondary-color);
+        }
+        
+        /* API卡片 */
+        .api-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .api-card:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .api-header {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .api-method {
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .method-get {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .method-post {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .api-path {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .api-description {
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            color: #555;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .api-details {
+            padding: 1rem 1.5rem;
+        }
+        
+        .detail-section {
+            margin-bottom: 1.2rem;
+        }
+        
+        .detail-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-content {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        .param-table th {
+            background: #f1f3f5;
+            padding: 0.8rem;
+            text-align: left;
+            font-weight: bold;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .param-table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .param-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .param-required {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        /* 示例代码 */
+        .example-section {
+            margin-top: 2rem;
+        }
+        
+        .example-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+        
+        .example-tab {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .example-tab:hover {
+            color: var(--secondary-color);
+        }
+        
+        .example-tab.active {
+            color: var(--secondary-color);
+            border-bottom-color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .example-content {
+            display: none;
+        }
+        
+        .example-content.active {
+            display: block;
+        }
+        
+        pre {
+            background: var(--code-bg);
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        
+        .hljs-keyword { color: #c678dd; }
+        .hljs-string { color: #98c379; }
+        .hljs-function { color: #61afef; }
+        .hljs-comment { color: #5c6370; }
+        .hljs-number { color: #d19a66; }
+        
+        /* 响应示例 */
+        .response-example {
+            margin-top: 1rem;
+        }
+        
+        /* 工具按钮 */
+        .api-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--secondary-color);
+            background: white;
+            color: var(--secondary-color);
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .action-btn.test {
+            border-color: var(--success-color);
+            color: var(--success-color);
+        }
+        
+        .action-btn.test:hover {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        /* 页脚 */
+        .doc-footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+        
+        .footer-links a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: static;
+                height: auto;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                max-width: 100%;
+            }
+            
+            .quick-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏导航 -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h1><i class="fas fa-book"></i> 诗词API文档</h1>
+            <p>完整接口参考手册</p>
+        </div>
+        
+        <div class="nav-list">
+            <div class="nav-section">
+                <div class="nav-title">快速开始</div>
+                <a href="#getting-started" class="nav-item active">
+                    <i class="fas fa-rocket"></i> 入门指南
+                </a>
+                <a href="#base-url" class="nav-item">
+                    <i class="fas fa-link"></i> 基础URL
+                </a>
+                <a href="#authentication" class="nav-item">
+                    <i class="fas fa-key"></i> 认证方式
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">核心接口</div>
+                <a href="#info-endpoints" class="nav-item">
+                    <i class="fas fa-info-circle"></i> 信息接口
+                </a>
+                <a href="#health-endpoints" class="nav-item">
+                    <i class="fas fa-heartbeat"></i> 健康检查
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">诗词获取</div>
+                <a href="#random-endpoints" class="nav-item">
+                    <i class="fas fa-random"></i> 随机获取
+                </a>
+                <a href="#author-endpoints" class="nav-item">
+                    <i class="fas fa-user"></i> 作者查询
+                </a>
+                <a href="#search-endpoints" class="nav-item">
+                    <i class="fas fa-search"></i> 搜索接口
+                </a>
+                <a href="#batch-endpoints" class="nav-item">
+                    <i class="fas fa-list"></i> 批量获取
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">统计分析</div>
+                <a href="#stats-endpoints" class="nav-item">
+                    <i class="fas fa-chart-bar"></i> 数据统计
+                </a>
+                <a href="#analysis-endpoints" class="nav-item">
+                    <i class="fas fa-chart-pie"></i> 分析接口
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">实用功能</div>
+                <a href="#utility-endpoints" class="nav-item">
+                    <i class="fas fa-tools"></i> 工具接口
+                </a>
+                <a href="#classics-endpoints" class="nav-item">
+                    <i class="fas fa-scroll"></i> 古典文集
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">代码示例</div>
+                <a href="#javascript-examples" class="nav-item">
+                    <i class="fab fa-js"></i> JavaScript
+                </a>
+                <a href="#python-examples" class="nav-item">
+                    <i class="fab fa-python"></i> Python
+                </a>
+                <a href="#curl-examples" class="nav-item">
+                    <i class="fas fa-terminal"></i> cURL
+                </a>
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <p>© 2023 中文诗词API</p>
+            <p>版本 2.0.0</p>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 文档头部 -->
+        <div class="doc-header">
+            <h1>📚 中文诗词API文档</h1>
+            <span class="version">版本 2.0.0</span>
+            <p>基于最全中文诗词数据库的RESTful API服务，提供唐诗、宋词、宋诗、诗经等33万+首诗词的完整访问接口。</p>
+            
+            <div class="quick-info">
+                <div class="info-card">
+                    <h4>基础URL</h4>
+                    <p id="base-url-display">http://localhost:9100</p>
+                </div>
+                <div class="info-card">
+                    <h4>接口数量</h4>
+                    <p>40+ 个接口</p>
+                </div>
+                <div class="info-card">
+                    <h4>数据总量</h4>
+                    <p>330,000+ 首</p>
+                </div>
+                <div class="info-card">
+                    <h4>响应格式</h4>
+                    <p>JSON</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速开始 -->
+        <div id="getting-started" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-rocket"></i> 快速开始</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/</span>
+                </div>
+                <div class="api-description">
+                    <p>获取API基本信息，包括版本、数据统计和可用接口列表。</p>
+                </div>
+                <div class="api-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-link"></i> 请求示例</div>
+                        <div class="detail-content">
+curl <span class="base-url">http://localhost:9100</span>/
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-code"></i> 响应示例</div>
+                        <div class="detail-content">
+{
+  "success": true,
+  "message": "欢迎使用中文诗词API",
+  "data": {
+    "api": {
+      "name": "中文诗词API",
+      "version": "2.0.0",
+      "description": "最全中文诗词数据库RESTful API服务"
+    },
+    "statistics": {
+      "tangshi": 57607,
+      "songci": 21053,
+      "songshi": 254248,
+      "total": 333233
+    },
+    "endpoints": { ... }
+  },
+  "timestamp": "2023-10-27T10:30:00.000Z"
+}
+                        </div>
+                    </div>
+                    <div class="api-actions">
+                        <button class="action-btn test" onclick="testEndpoint('/')">
+                            <i class="fas fa-vial"></i> 测试接口
+                        </button>
+                        <button class="action-btn" onclick="copyToClipboard('curl ' + window.location.origin + '/')">
+                            <i class="fas fa-copy"></i> 复制cURL
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 基础信息 -->
+        <div id="base-url" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-link"></i> 基础URL</h2>
+            <p>所有API请求都基于以下基础URL：</p>
+            
+            <div class="detail-content" style="margin-top: 1rem; font-size: 1.2rem;">
+                <code id="current-base-url"></code>
+            </div>
+            
+            <div style="margin-top: 1.5rem; padding: 1.5rem; background: #f0f7ff; border-radius: 8px;">
+                <h3 style="color: var(--secondary-color); margin-bottom: 0.8rem;">
+                    <i class="fas fa-lightbulb"></i> 使用提示
+                </h3>
+                <ul style="padding-left: 1.5rem;">
+                    <li>所有接口都返回JSON格式数据</li>
+                    <li>GET请求参数放在URL查询字符串中</li>
+                    <li>响应中包含标准化的成功/错误格式</li>
+                    <li>支持CORS跨域请求</li>
+                    <li>建议设置请求超时时间为5-10秒</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 核心接口 -->
+        <div id="info-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-info-circle"></i> 信息接口</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/docs</span>
+                </div>
+                <div class="api-description">
+                    <p>获取完整的API文档（返回JSON格式）。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/examples</span>
+                </div>
+                <div class="api-description">
+                    <p>获取多语言使用示例页面。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 健康检查 -->
+        <div id="health-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-heartbeat"></i> 健康检查</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/health</span>
+                </div>
+                <div class="api-description">
+                    <p>检查API服务运行状态，返回服务器健康信息和数据加载状态。</p>
+                </div>
+                <div class="api-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-code"></i> 响应字段说明</div>
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>字段</th>
+                                    <th>类型</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>status</td>
+                                    <td>string</td>
+                                    <td>服务状态：healthy/unhealthy</td>
+                                </tr>
+                                <tr>
+                                    <td>uptime</td>
+                                    <td>number</td>
+                                    <td>服务运行时间（秒）</td>
+                                </tr>
+                                <tr>
+                                    <td>memory</td>
+                                    <td>object</td>
+                                    <td>内存使用情况</td>
+                                </tr>
+                                <tr>
+                                    <td>data.loaded</td>
+                                    <td>boolean</td>
+                                    <td>数据是否加载完成</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="api-actions">
+                        <button class="action-btn test" onclick="testEndpoint('/health')">
+                            <i class="fas fa-vial"></i> 测试健康检查
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/status</span>
+                </div>
+                <div class="api-description">
+                    <p>获取详细的服务器状态信息，包括性能指标和数据统计。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 随机获取接口 -->
+        <div id="random-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-random"></i> 随机获取</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/random</span>
+                </div>
+                <div class="api-description">
+                    <p>随机获取一首诗词（加权随机，唐诗概率最高）。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/tangshi/random</span>
+                </div>
+                <div class="api-description">
+                    <p>随机获取一首唐诗。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/songci/random</span>
+                </div>
+                <div class="api-description">
+                    <p>随机获取一首宋词。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/songshi/random</span>
+                </div>
+                <div class="api-description">
+                    <p>随机获取一首宋诗。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/shijing/random</span>
+                </div>
+                <div class="api-description">
+                    <p>随机获取一篇诗经。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 作者查询 -->
+        <div id="author-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-user"></i> 作者查询</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/author/all/{author}</span>
+                </div>
+                <div class="api-description">
+                    <p>查询作者在所有类型（唐诗、宋词、宋诗）中的全部作品。</p>
+                </div>
+                <div class="api-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-list"></i> 路径参数</div>
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>参数</th>
+                                    <th>类型</th>
+                                    <th>必填</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>author</td>
+                                    <td>string</td>
+                                    <td class="param-required">是</td>
+                                    <td>作者姓名，支持部分匹配</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-link"></i> 请求示例</div>
+                        <div class="detail-content">
+curl <span class="base-url">http://localhost:9100</span>/author/all/李白
+                        </div>
+                    </div>
+                    <div class="api-actions">
+                        <button class="action-btn test" onclick="testEndpoint('/author/all/李白')">
+                            <i class="fas fa-vial"></i> 测试李白作品
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/tangshi/author/{author}</span>
+                </div>
+                <div class="api-description">
+                    <p>查询作者的唐诗作品。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/songci/author/{author}</span>
+                </div>
+                <div class="api-description">
+                    <p>查询作者的宋词作品。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/songci/cipai/{cipai}</span>
+                </div>
+                <div class="api-description">
+                    <p>按词牌名查询宋词作品。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 搜索接口 -->
+        <div id="search-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-search"></i> 搜索接口</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/search/{keyword}</span>
+                </div>
+                <div class="api-description">
+                    <p>综合关键词搜索，在所有诗词类型中查找。</p>
+                </div>
+                <div class="api-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-cog"></i> 查询参数</div>
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>参数</th>
+                                    <th>类型</th>
+                                    <th>必填</th>
+                                    <th>默认值</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>limit</td>
+                                    <td>integer</td>
+                                    <td>否</td>
+                                    <td>30</td>
+                                    <td>每类结果最大数量</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/advanced/search</span>
+                </div>
+                <div class="api-description">
+                    <p>高级搜索接口，支持多条件组合查询。</p>
+                </div>
+                <div class="api-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-cog"></i> 查询参数</div>
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>参数</th>
+                                    <th>类型</th>
+                                    <th>必填</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>q</td>
+                                    <td>string</td>
+                                    <td>否</td>
+                                    <td>搜索关键词</td>
+                                </tr>
+                                <tr>
+                                    <td>author</td>
+                                    <td>string</td>
+                                    <td>否</td>
+                                    <td>作者姓名</td>
+                                </tr>
+                                <tr>
+                                    <td>title</td>
+                                    <td>string</td>
+                                    <td>否</td>
+                                    <td>诗词标题</td>
+                                </tr>
+                                <tr>
+                                    <td>dynasty</td>
+                                    <td>string</td>
+                                    <td>否</td>
+                                    <td>朝代：tang/song</td>
+                                </tr>
+                                <tr>
+                                    <td>type</td>
+                                    <td>string</td>
+                                    <td>否</td>
+                                    <td>类型：shi/ci</td>
+                                </tr>
+                                <tr>
+                                    <td>page</td>
+                                    <td>integer</td>
+                                    <td>否</td>
+                                    <td>页码，从1开始</td>
+                                </tr>
+                                <tr>
+                                    <td>limit</td>
+                                    <td>integer</td>
+                                    <td>否</td>
+                                    <td>每页数量，最大100</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-link"></i> 请求示例</div>
+                        <div class="detail-content">
+curl "<span class="base-url">http://localhost:9100</span>/advanced/search?q=明月&dynasty=tang&limit=10"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 批量获取 -->
+        <div id="batch-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-list"></i> 批量获取</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/batch/tangshi</span>
+                </div>
+                <div class="api-description">
+                    <p>批量获取唐诗，支持分页。</p>
+                </div>
+                <div class="api-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-cog"></i> 查询参数</div>
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>参数</th>
+                                    <th>类型</th>
+                                    <th>必填</th>
+                                    <th>默认值</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>page</td>
+                                    <td>integer</td>
+                                    <td>否</td>
+                                    <td>1</td>
+                                    <td>页码</td>
+                                </tr>
+                                <tr>
+                                    <td>limit</td>
+                                    <td>integer</td>
+                                    <td>否</td>
+                                    <td>20</td>
+                                    <td>每页数量，最大100</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/batch/songci</span>
+                </div>
+                <div class="api-description">
+                    <p>批量获取宋词，支持分页。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/batch/songshi</span>
+                </div>
+                <div class="api-description">
+                    <p>批量获取宋诗，支持分页。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计分析 -->
+        <div id="stats-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> 数据统计</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/stats</span>
+                </div>
+                <div class="api-description">
+                    <p>获取完整的数据统计信息，包括各类型数量、热门作者、词牌统计等。</p>
+                </div>
+                <div class="api-actions">
+                    <button class="action-btn test" onclick="testEndpoint('/stats')">
+                        <i class="fas fa-vial"></i> 测试统计接口
+                    </button>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/stats/authors</span>
+                </div>
+                <div class="api-description">
+                    <p>获取作者统计排行，可按作品数量排序。</p>
+                </div>
+                <div class="api-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-cog"></i> 查询参数</div>
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>参数</th>
+                                    <th>类型</th>
+                                    <th>必填</th>
+                                    <th>默认值</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>limit</td>
+                                    <td>integer</td>
+                                    <td>否</td>
+                                    <td>20</td>
+                                    <td>返回作者数量，最大50</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/stats/words</span>
+                </div>
+                <div class="api-description">
+                    <p>统计唐诗中的高频词汇。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 实用功能 -->
+        <div id="utility-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-tools"></i> 实用功能</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/daily</span>
+                </div>
+                <div class="api-description">
+                    <p>获取每日推荐诗词（基于日期计算）。</p>
+                </div>
+            </div>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/poem/{id}</span>
+                </div>
+                <div class="api-description">
+                    <p>根据诗词ID获取详细信息。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 古典文集 -->
+        <div id="classics-endpoints" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-scroll"></i> 古典文集</h2>
+            
+            <div class="api-card">
+                <div class="api-header">
+                    <span class="api-method method-get">GET</span>
+                    <span class="api-path">/classics/{type}</span>
+                </div>
+                <div class="api-description">
+                    <p>获取古典文集内容，支持分页。</p>
+                </div>
+                <div class="api-details">
+                    <div class="detail-section">
+                        <div class="detail-title"><i class="fas fa-list"></i> 支持的文集类型</div>
+                        <table class="param-table">
+                            <thead>
+                                <tr>
+                                    <th>类型</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>shijing</td>
+                                    <td>诗经</td>
+                                </tr>
+                                <tr>
+                                    <td>lunyu</td>
+                                    <td>论语</td>
+                                </tr>
+                                <tr>
+                                    <td>chuci</td>
+                                    <td>楚辞</td>
+                                </tr>
+                                <tr>
+                                    <td>mengxue</td>
+                                    <td>蒙学</td>
+                                </tr>
+                                <tr>
+                                    <td>daxue</td>
+                                    <td>大学</td>
+                                </tr>
+                                <tr>
+                                    <td>zhongyong</td>
+                                    <td>中庸</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 代码示例 -->
+        <div id="javascript-examples" class="doc-section">
+            <h2 class="section-title"><i class="fab fa-js"></i> JavaScript示例</h2>
+            
+            <div class="example-section">
+                <div class="example-tabs">
+                    <button class="example-tab active" onclick="showExample('js-fetch')">Fetch API</button>
+                    <button class="example-tab" onclick="showExample('js-axios')">Axios</button>
+                    <button class="example-tab" onclick="showExample('js-node')">Node.js</button>
+                </div>
+                
+                <div id="js-fetch" class="example-content active">
+                    <pre><code class="language-javascript">// 使用原生Fetch API
+const API_BASE = '<span class="base-url">http://localhost:9100</span>';
+
+// 获取随机唐诗
+async function getRandomTangPoem() {
+    try {
+        const response = await fetch(`${API_BASE}/tangshi/random`);
+        const poem = await response.json();
+        
+        if (poem.success) {
+            console.log(`${poem.data.author} - ${poem.data.title}`);
+            poem.data.paragraphs.forEach(line => console.log(line));
+        } else {
+            console.error('请求失败:', poem.error);
+        }
+    } catch (error) {
+        console.error('网络错误:', error);
+    }
+}
+
+// 搜索作者作品
+async function searchByAuthor(author) {
+    const response = await fetch(`${API_BASE}/author/all/${encodeURIComponent(author)}`);
+    const result = await response.json();
+    
+    if (result.success) {
+        console.log(`找到 ${result.data.total} 首作品`);
+        console.log(`唐诗: ${result.data.tangshi.length} 首`);
+        console.log(`宋词: ${result.data.songci.length} 首`);
+        console.log(`宋诗: ${result.data.songshi.length} 首`);
+    }
+}
+
+// 批量获取唐诗
+async function getBatchTangshi(page = 1, limit = 20) {
+    const response = await fetch(
+        `${API_BASE}/batch/tangshi?page=${page}&limit=${limit}`
+    );
+    return await response.json();
+}</code></pre>
+                </div>
+                
+                <div id="js-axios" class="example-content">
+                    <pre><code class="language-javascript">// 使用Axios
+import axios from 'axios';
+
+const API_BASE = '<span class="base-url">http://localhost:9100</span>';
+
+// 创建axios实例
+const poetryApi = axios.create({
+    baseURL: API_BASE,
+    timeout: 10000,
+    headers: {
+        'Content-Type': 'application/json'
+    }
+});
+
+// 获取随机诗词
+async function getRandomPoem() {
+    try {
+        const response = await poetryApi.get('/random');
+        return response.data;
+    } catch (error) {
+        console.error('请求失败:', error.message);
+        return null;
+    }
+}
+
+// 高级搜索
+async function advancedSearch(keyword, options = {}) {
+    const params = { q: keyword, ...options };
+    const response = await poetryApi.get('/advanced/search', { params });
+    return response.data;
+}
+
+// 使用示例
+async function main() {
+    // 获取随机宋词
+    const randomCi = await getRandomPoem();
+    if (randomCi?.success) {
+        console.log('随机宋词:', randomCi.data);
+    }
+    
+    // 搜索包含"明月"的唐诗
+    const searchResult = await advancedSearch('明月', { 
+        dynasty: 'tang', 
+        limit: 5 
+    });
+}</code></pre>
+                </div>
+                
+                <div id="js-node" class="example-content">
+                    <pre><code class="language-javascript">// Node.js示例
+const https = require('https');
+
+class PoetryAPI {
+    constructor(baseURL = '<span class="base-url">http://localhost:9100</span>') {
+        this.baseURL = baseURL;
+    }
+
+    // 发送GET请求
+    async get(endpoint) {
+        return new Promise((resolve, reject) => {
+            const url = new URL(endpoint, this.baseURL);
+            
+            const req = https.get(url, (res) => {
+                let data = '';
+                
+                res.on('data', (chunk) => {
+                    data += chunk;
+                });
+                
+                res.on('end', () => {
+                    try {
+                        resolve(JSON.parse(data));
+                    } catch (error) {
+                        reject(new Error('JSON解析失败'));
+                    }
+                });
+            });
+            
+            req.on('error', reject);
+            req.setTimeout(5000, () => {
+                req.destroy();
+                reject(new Error('请求超时'));
+            });
+        });
+    }
+
+    // 获取数据统计
+    async getStats() {
+        return this.get('/stats');
+    }
+
+    // 搜索作者
+    async searchAuthor(author) {
+        return this.get(`/author/all/${encodeURIComponent(author)}`);
+    }
+}
+
+// 使用示例
+async function runExample() {
+    const api = new PoetryAPI();
+    
+    try {
+        const stats = await api.getStats();
+        console.log('数据统计:', stats.data);
+        
+        const liBai = await api.searchAuthor('李白');
+        console.log('李白作品数:', liBai.data.total);
+    } catch (error) {
+        console.error('API调用失败:', error.message);
+    }
+}
+
+runExample();</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Python示例 -->
+        <div id="python-examples" class="doc-section">
+            <h2 class="section-title"><i class="fab fa-python"></i> Python示例</h2>
+            
+            <div class="example-section">
+                <div class="example-tabs">
+                    <button class="example-tab active" onclick="showExample('py-requests')">Requests</button>
+                    <button class="example-tab" onclick="showExample('py-httpx')">HTTPX</button>
+                </div>
+                
+                <div id="py-requests" class="example-content active">
+                    <pre><code class="language-python"># 使用requests库
+import requests
+import json
+
+API_BASE = "<span class="base-url">http://localhost:9100</span>"
+
+class PoetryAPI:
+    def __init__(self, base_url=API_BASE):
+        self.base_url = base_url
+        self.session = requests.Session()
+        self.session.headers.update({
+            'User-Agent': 'Python Poetry Client/1.0',
+            'Accept': 'application/json'
+        })
+    
+    def get_random_tangshi(self):
+        """获取随机唐诗"""
+        response = self.session.get(f"{self.base_url}/tangshi/random")
+        response.raise_for_status()
+        return response.json()
+    
+    def search_author(self, author):
+        """搜索作者作品"""
+        response = self.session.get(
+            f"{self.base_url}/author/all/{requests.utils.quote(author)}"
+        )
+        response.raise_for_status()
+        return response.json()
+    
+    def advanced_search(self, **params):
+        """高级搜索"""
+        response = self.session.get(
+            f"{self.base_url}/advanced/search",
+            params=params
+        )
+        response.raise_for_status()
+        return response.json()
+    
+    def get_stats(self):
+        """获取统计数据"""
+        response = self.session.get(f"{self.base_url}/stats")
+        response.raise_for_status()
+        return response.json()
+
+# 使用示例
+if __name__ == "__main__":
+    api = PoetryAPI()
+    
+    # 获取随机唐诗
+    random_poem = api.get_random_tangshi()
+    if random_poem.get('success'):
+        poem_data = random_poem['data']
+        print(f"作者: {poem_data['author']}")
+        print(f"标题: {poem_data['title']}")
+        for paragraph in poem_data['paragraphs']:
+            print(paragraph)
+    
+    # 搜索李白作品
+    li_bai = api.search_author("李白")
+    if li_bai.get('success'):
+        total = li_bai['data']['total']
+        print(f"李白共有 {total} 首作品")
+    
+    # 获取数据统计
+    stats = api.get_stats()
+    print(f"唐诗总数: {stats['data']['tangshi']['count']}")</code></pre>
+                </div>
+                
+                <div id="py-httpx" class="example-content">
+                    <pre><code class="language-python"># 使用httpx库（支持异步）
+import httpx
+import asyncio
+from typing import Optional, Dict, Any
+
+API_BASE = "<span class="base-url">http://localhost:9100</span>"
+
+class AsyncPoetryAPI:
+    def __init__(self, base_url: str = API_BASE):
+        self.base_url = base_url
+        self.client = httpx.AsyncClient(
+            timeout=10.0,
+            headers={'Accept': 'application/json'}
+        )
+    
+    async def close(self):
+        """关闭客户端"""
+        await self.client.aclose()
+    
+    async def __aenter__(self):
+        return self
+    
+    async def __aexit__(self, exc_type, exc_val, exc_tb):
+        await self.close()
+    
+    async def get_daily(self):
+        """获取每日推荐"""
+        response = await self.client.get(f"{self.base_url}/daily")
+        response.raise_for_status()
+        return response.json()
+    
+    async def batch_tangshi(self, page: int = 1, limit: int = 20):
+        """批量获取唐诗"""
+        params = {'page': page, 'limit': limit}
+        response = await self.client.get(
+            f"{self.base_url}/batch/tangshi",
+            params=params
+        )
+        response.raise_for_status()
+        return response.json()
+
+# 异步使用示例
+async def main():
+    async with AsyncPoetryAPI() as api:
+        # 获取每日推荐
+        daily = await api.get_daily()
+        print(f"今日推荐: {daily['data']['type_label']}")
+        
+        # 批量获取唐诗
+        batch = await api.batch_tangshi(page=1, limit=5)
+        print(f"获取到 {len(batch['data']['poems'])} 首唐诗")
+
+# 运行异步函数
+if __name__ == "__main__":
+    asyncio.run(main())</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- cURL示例 -->
+        <div id="curl-examples" class="doc-section">
+            <h2 class="section-title"><i class="fas fa-terminal"></i> cURL示例</h2>
+            
+            <div class="example-section">
+                <div class="example-tabs">
+                    <button class="example-tab active" onclick="showExample('curl-basic')">基础命令</button>
+                    <button class="example-tab" onclick="showExample('curl-advanced')">高级用法</button>
+                </div>
+                
+                <div id="curl-basic" class="example-content active">
+                    <pre><code class="language-bash"># 1. 获取API信息
+curl <span class="base-url">http://localhost:9100</span>/
+
+# 2. 健康检查
+curl <span class="base-url">http://localhost:9100</span>/health
+
+# 3. 获取随机唐诗
+curl <span class="base-url">http://localhost:9100</span>/tangshi/random
+
+# 4. 获取随机宋词
+curl <span class="base-url">http://localhost:9100</span>/songci/random
+
+# 5. 搜索李白作品
+curl <span class="base-url">http://localhost:9100</span>/author/all/李白
+
+# 6. 搜索包含"明月"的诗词
+curl <span class="base-url">http://localhost:9100</span>/search/明月
+
+# 7. 获取数据统计
+curl <span class="base-url">http://localhost:9100</span>/stats
+
+# 8. 格式化输出（需要jq工具）
+curl -s <span class="base-url">http://localhost:9100</span>/tangshi/random | jq .</code></pre>
+                </div>
+                
+                <div id="curl-advanced" class="example-content">
+                    <pre><code class="language-bash"># 1. 保存响应到文件
+curl -o poem.json <span class="base-url">http://localhost:9100</span>/tangshi/random
+
+# 2. 显示详细请求信息
+curl -v <span class="base-url">http://localhost:9100</span>/health
+
+# 3. 设置超时时间
+curl -m 10 <span class="base-url">http://localhost:9100</span>/stats
+
+# 4. 跟随重定向
+curl -L <span class="base-url">http://localhost:9100</span>/examples
+
+# 5. 只显示HTTP状态码
+curl -s -o /dev/null -w "%{http_code}" <span class="base-url">http://localhost:9100</span>/health
+
+# 6. 批量测试多个接口
+for endpoint in "/tangshi/random" "/songci/random" "/shijing/random"; do
+    echo "=== Testing $endpoint ==="
+    curl -s <span class="base-url">http://localhost:9100</span>$endpoint | jq -r '.data.author, .data.title'
+    echo ""
+done
+
+# 7. 使用查询参数
+curl "<span class="base-url">http://localhost:9100</span>/advanced/search?q=明月&dynasty=tang&limit=5"
+
+# 8. 输出到文件并格式化
+curl -s <span class="base-url">http://localhost:9100</span>/stats | jq '.' > stats.json</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="doc-footer">
+            <p>© 2023 中文诗词API - 基于 chinese-poetry 项目构建</p>
+            <div class="footer-links">
+                <a href="/">返回首页</a>
+                <a href="/examples">使用示例</a>
+                <a href="/health">健康检查</a>
+                <a href="https://github.com/chinese-poetry/chinese-poetry" target="_blank">数据源</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+                文档最后更新: <span id="current-date"></span>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        // 设置当前URL
+        const baseUrl = window.location.origin;
+        document.querySelectorAll('.base-url').forEach(el => {
+            el.textContent = baseUrl;
+        });
+        document.getElementById('current-base-url').textContent = baseUrl;
+        document.getElementById('base-url-display').textContent = baseUrl;
+        
+        // 设置当前日期
+        const now = new Date();
+        document.getElementById('current-date').textContent = now.toLocaleDateString('zh-CN');
+        
+        // 导航激活状态
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // 移除所有激活状态
+                        document.querySelectorAll('.nav-item').forEach(nav => {
+                            nav.classList.remove('active');
+                        });
+                        
+                        // 添加当前激活状态
+                        this.classList.add('active');
+                        
+                        // 滚动到目标位置
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // 示例标签切换
+        function showExample(exampleId) {
+            // 隐藏所有示例内容
+            document.querySelectorAll('.example-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 移除所有标签激活状态
+            document.querySelectorAll('.example-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // 显示目标示例内容
+            document.getElementById(exampleId).classList.add('active');
+            
+            // 激活当前标签
+            event.target.classList.add('active');
+        }
+        
+        // 测试API端点
+        async function testEndpoint(endpoint) {
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                
+                // 在新窗口中显示结果
+                const resultWindow = window.open('', '_blank');
+                resultWindow.document.write(`
+                    <html>
+                    <head>
+                        <title>测试结果 - ${endpoint}</title>
+                        <style>
+                            body { font-family: monospace; padding: 20px; background: #f5f5f5; }
+                            pre { background: white; padding: 15px; border-radius: 5px; overflow-x: auto; }
+                        </style>
+                    </head>
+                    <body>
+                        <h2>测试接口: ${endpoint}</h2>
+                        <h3>状态码: ${response.status}</h3>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                        <button onclick="window.close()">关闭</button>
+                    </body>
+                    </html>
+                `);
+            } catch (error) {
+                alert('测试失败: ' + error.message);
+            }
+        }
+        
+        // 复制到剪贴板
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('已复制到剪贴板！');
+            }).catch(err => {
+                console.error('复制失败:', err);
+            });
+        }
+        
+        // 监听滚动，更新导航激活状态
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.doc-section');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${currentSection}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // 页面加载时高亮代码
+        document.addEventListener('DOMContentLoaded', function() {
+            if (hljs) {
+                hljs.highlightAll();
+            }
+        });
+    </script>
+</body>
+</html>

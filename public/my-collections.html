@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 我的诗词收藏 - 中国诗词</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --poetry-bg: #fffaf0;
+            --border-color: #ddd;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--primary-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Ma Shan Zheng', cursive;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            background: #f8f9fa;
+        }
+
+        .tab-btn.active {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            min-height: 400px;
+        }
+
+        .poem-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .poem-item {
+            background: var(--poetry-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e0d6c5;
+            transition: all 0.3s ease;
+        }
+
+        .poem-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .poem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .poem-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-family: 'Ma Shan Zheng', cursive;
+            margin-bottom: 0.5rem;
+        }
+
+        .poem-author {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .poem-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: #666;
+            border: 1px solid #ddd;
+        }
+
+        .action-btn:hover {
+            background: #f8f9fa;
+        }
+
+        .action-btn.delete {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .action-btn.delete:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .poem-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 1rem;
+            white-space: pre-line;
+        }
+
+        .note-content {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--warning-color);
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .note-header {
+            font-weight: bold;
+            color: var(--warning-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #2980b9;
+        }
+
+        .stats-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat-item {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .poem-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .stats-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-bookmark"></i> 我的诗词收藏</h1>
+            <p>管理您喜爱的诗词、笔记和收藏</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="/" class="back-btn">
+            <i class="fas fa-arrow-left"></i> 返回主页
+        </a>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('favorites')">
+                <i class="fas fa-star"></i> 收藏
+            </button>
+            <button class="tab-btn" onclick="switchTab('likes')">
+                <i class="fas fa-heart"></i> 喜欢
+            </button>
+            <button class="tab-btn" onclick="switchTab('notes')">
+                <i class="fas fa-pen"></i> 笔记
+            </button>
+        </div>
+
+        <div class="content">
+            <div class="stats-info" id="stats-info">
+                <!-- 统计信息将通过JS动态加载 -->
+            </div>
+            
+            <div id="favorites-content" class="tab-content">
+                <!-- 收藏内容 -->
+            </div>
+            
+            <div id="likes-content" class="tab-content" style="display: none;">
+                <!-- 喜欢内容 -->
+            </div>
+            
+            <div id="notes-content" class="tab-content" style="display: none;">
+                <!-- 笔记内容 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 本地存储键名
+        const STORAGE_KEYS = {
+            likes: 'poetry_likes',
+            dislikes: 'poetry_dislikes',
+            favorites: 'poetry_favorites',
+            notes: 'poetry_notes'
+        };
+
+        // 获取本地存储数据
+        function getStorageData(key) {
+            try {
+                return JSON.parse(localStorage.getItem(key) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        // 保存本地存储数据
+        function setStorageData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // 切换标签
+        function switchTab(tabName) {
+            // 更新标签按钮状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // 隐藏所有内容
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+
+            // 显示选中的内容
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            // 加载对应内容
+            loadTabContent(tabName);
+        }
+
+        // 加载标签内容
+        function loadTabContent(tabName) {
+            switch (tabName) {
+                case 'favorites':
+                    loadFavorites();
+                    break;
+                case 'likes':
+                    loadLikes();
+                    break;
+                case 'notes':
+                    loadNotes();
+                    break;
+            }
+        }
+
+        // 加载统计数据
+        function loadStats() {
+            const favorites = Object.keys(getStorageData(STORAGE_KEYS.favorites)).length;
+            const likes = Object.keys(getStorageData(STORAGE_KEYS.likes)).length;
+            const notes = Object.keys(getStorageData(STORAGE_KEYS.notes)).length;
+
+            const statsHtml = `
+                <div class="stat-item">
+                    <div class="stat-number">${favorites}</div>
+                    <div class="stat-label">收藏</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${likes}</div>
+                    <div class="stat-label">喜欢</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${notes}</div>
+                    <div class="stat-label">笔记</div>
+                </div>
+            `;
+
+            document.getElementById('stats-info').innerHTML = statsHtml;
+        }
+
+        // 加载收藏
+        function loadFavorites() {
+            const favorites = getStorageData(STORAGE_KEYS.favorites);
+            const favoritesContent = document.getElementById('favorites-content');
+            
+            if (Object.keys(favorites).length === 0) {
+                favoritesContent.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-star"></i>
+                        <h3>还没有收藏任何诗词</h3>
+                        <p>快去主页发现您喜欢的诗词吧！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="poem-list">';
+            
+            Object.values(favorites).forEach(poem => {
+                html += createPoemItem(poem, 'favorite');
+            });
+            
+            html += '</div>';
+            favoritesContent.innerHTML = html;
+        }
+
+        // 加载喜欢
+        function loadLikes() {
+            const likes = getStorageData(STORAGE_KEYS.likes);
+            const likesContent = document.getElementById('likes-content');
+            
+            if (Object.keys(likes).length === 0) {
+                likesContent.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-heart"></i>
+                        <h3>还没有喜欢任何诗词</h3>
+                        <p>快去主页发现您喜欢的诗词吧！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="poem-list">';
+            
+            Object.values(likes).forEach(poem => {
+                html += createPoemItem(poem, 'like');
+            });
+            
+            html += '</div>';
+            likesContent.innerHTML = html;
+        }
+
+        // 加载笔记
+        function loadNotes() {
+            const notes = getStorageData(STORAGE_KEYS.notes);
+            const notesContent = document.getElementById('notes-content');
+            
+            if (Object.keys(notes).length === 0) {
+                notesContent.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-pen"></i>
+                        <h3>还没有写任何笔记</h3>
+                        <p>在诗词卡片中点击笔记按钮，记录您的想法！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="poem-list">';
+            
+            Object.values(notes).forEach(noteData => {
+                html += createNoteItem(noteData);
+            });
+            
+            html += '</div>';
+            notesContent.innerHTML = html;
+        }
+
+        // 创建诗词项
+        function createPoemItem(poem, type) {
+            const poemId = getPoemId(poem);
+            const poemText = poem.paragraphs ? poem.paragraphs.join('\n') : poem.content || '';
+            
+            return `
+                <div class="poem-item">
+                    <div class="poem-header">
+                        <div>
+                            <div class="poem-title">${poem.title || '无题'}</div>
+                            <div class="poem-author">
+                                ${poem.author ? `作者：${poem.author}` : ''}
+                                ${poem.rhythmic ? ` · 词牌：${poem.rhythmic}` : ''}
+                            </div>
+                        </div>
+                        <div class="poem-actions">
+                            <button class="action-btn delete" onclick="removeItem('${type}', '${poemId}')">
+                                <i class="fas fa-trash"></i> 移除
+                            </button>
+                        </div>
+                    </div>
+                    <div class="poem-content">${poemText}</div>
+                    ${poem.timestamp ? `<div style="font-size: 0.8rem; color: #999;">收藏时间：${new Date(poem.timestamp).toLocaleString()}</div>` : ''}
+                </div>
+            `;
+        }
+
+        // 创建笔记项
+        function createNoteItem(noteData) {
+            const poem = noteData.poem;
+            const poemId = getPoemId(poem);
+            
+            return `
+                <div class="poem-item">
+                    <div class="poem-header">
+                        <div>
+                            <div class="poem-title">${poem.title || '无题'}</div>
+                            <div class="poem-author">
+                                ${poem.author ? `作者：${poem.author}` : ''}
+                            </div>
+                        </div>
+                        <div class="poem-actions">
+                            <button class="action-btn delete" onclick="removeNote('${poemId}')">
+                                <i class="fas fa-trash"></i> 删除笔记
+                            </button>
+                        </div>
+                    </div>
+                    <div class="poem-content">${poem.paragraphs ? poem.paragraphs.join('\n') : poem.content || ''}</div>
+                    <div class="note-content">
+                        <div class="note-header">
+                            <i class="fas fa-pen"></i> 我的笔记
+                        </div>
+                        <div>${noteData.content}</div>
+                        <div style="font-size: 0.8rem; color: #999; margin-top: 0.5rem;">
+                            笔记时间：${new Date(noteData.timestamp).toLocaleString()}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 获取诗词ID
+        function getPoemId(poem) {
+            return `${poem._type || 'unknown'}_${poem.title}_${poem.author || 'unknown'}`;
+        }
+
+        // 移除项目
+        function removeItem(type, poemId) {
+            if (!confirm('确定要移除吗？')) return;
+
+            let storageKey;
+            if (type === 'favorite') {
+                storageKey = STORAGE_KEYS.favorites;
+            } else if (type === 'like') {
+                storageKey = STORAGE_KEYS.likes;
+            }
+
+            const data = getStorageData(storageKey);
+            delete data[poemId];
+            setStorageData(storageKey, data);
+
+            // 重新加载内容
+            loadTabContent(type);
+            loadStats();
+            
+            showNotification('已移除', 'info');
+        }
+
+        // 删除笔记
+        function removeNote(poemId) {
+            if (!confirm('确定要删除这条笔记吗？')) return;
+
+            const notes = getStorageData(STORAGE_KEYS.notes);
+            delete notes[poemId];
+            setStorageData(STORAGE_KEYS.notes, notes);
+
+            // 重新加载内容
+            loadNotes();
+            loadStats();
+            
+            showNotification('笔记已删除', 'info');
+        }
+
+        // 显示通知
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                background: ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#3498db'};
+                color: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+                font-size: 1rem;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            loadTabContent('favorites');
+        });
+    </script>
+</body>
+</html>
