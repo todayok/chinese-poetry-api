@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理后台 - 中文诗词API</title>
+<style>
+:root {
+  --bg: #1a1a2e; --card: #16213e; --border: #0f3460;
+  --accent: #e94560; --accent2: #0f3460; --text: #eee; --text2: #aaa;
+  --green: #4caf84; --yellow: #e6b422; --red: #e94560;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+/* 顶部导航 */
+.nav { background:var(--card); border-bottom:1px solid var(--border); padding:0 24px; display:flex; align-items:center; height:56px; justify-content:space-between; }
+.nav h1 { font-size:18px; font-weight:600; }
+.nav-links { display:flex; gap:16px; }
+.nav-links a { color:var(--text2); font-size:14px; padding:4px 8px; border-radius:4px; }
+.nav-links a:hover { color:var(--text); background:var(--border); text-decoration:none; }
+.nav-links a.active { color:var(--accent); }
+
+/* 布局 */
+.container { max-width:1100px; margin:0 auto; padding:24px; }
+.stats-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px; }
+.stat-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; }
+.stat-card .label { font-size:12px; color:var(--text2); margin-bottom:4px; text-transform:uppercase; letter-spacing:1px; }
+.stat-card .value { font-size:28px; font-weight:700; color:var(--accent); }
+.stat-card .sub { font-size:12px; color:var(--text2); margin-top:4px; }
+
+/* 面板 */
+.panel { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:20px; }
+.panel h2 { font-size:16px; margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+.panel h2 .icon { font-size:20px; }
+
+/* 按钮 */
+.btn { display:inline-flex; align-items:center; gap:6px; padding:8px 20px; border:none; border-radius:6px; font-size:14px; font-weight:500; cursor:pointer; transition:all .2s; }
+.btn:disabled { opacity:0.5; cursor:not-allowed; }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover:not(:disabled) { filter:brightness(1.2); }
+.btn-secondary { background:var(--accent2); color:var(--text); }
+.btn-secondary:hover:not(:disabled) { filter:brightness(1.3); }
+.btn-danger { background:transparent; color:var(--red); border:1px solid var(--red); }
+.btn-danger:hover:not(:disabled) { background:var(--red); color:#fff; }
+.btn-sm { padding:4px 12px; font-size:12px; }
+
+.btn-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }
+
+/* 表格 */
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
+th { color:var(--text2); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+tr:hover { background:rgba(15,52,96,0.3); }
+.tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; }
+.tag-green { background:rgba(76,175,132,0.2); color:var(--green); }
+.tag-yellow { background:rgba(230,180,34,0.2); color:var(--yellow); }
+.tag-red { background:rgba(233,69,96,0.2); color:var(--red); }
+
+/* 弹窗 */
+.modal-backdrop { display:none; position:fixed; top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6); z-index:100; align-items:center; justify-content:center; }
+.modal-backdrop.show { display:flex; }
+.modal { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; max-width:480px; width:90%; }
+.modal h3 { font-size:16px; margin-bottom:16px; }
+.modal p { color:var(--text2); font-size:14px; margin-bottom:16px; line-height:1.6; }
+.modal .btn-row { justify-content:flex-end; }
+
+/* 消息 */
+.toast { position:fixed; top:20px; right:20px; z-index:200; padding:12px 20px; border-radius:8px; font-size:14px; animation:slideIn .3s ease; }
+.toast-success { background:rgba(76,175,132,0.9); color:#fff; }
+.toast-error { background:rgba(233,69,96,0.9); color:#fff; }
+.toast-info { background:rgba(15,52,96,0.95); color:#fff; }
+@keyframes slideIn { from { transform:translateX(100%);opacity:0 } to { transform:translateX(0);opacity:1 } }
+
+/* 进度条 */
+.progress-bar { height:4px; background:var(--border); border-radius:2px; overflow:hidden; margin:12px 0; }
+.progress-bar .fill { height:100%; background:var(--accent); width:0; transition:width .3s; }
+.progress-bar .fill.indeterminate { width:50%; animation:indeterminate 1.5s infinite ease-in-out; }
+@keyframes indeterminate { 0% { transform:translateX(-100%) } 100% { transform:translateX(200%) } }
+
+/* 响应式 */
+@media (max-width:640px) {
+  .container { padding:12px; }
+  .stats-row { grid-template-columns:repeat(2,1fr); }
+  .btn-row { flex-direction:column; }
+  .btn { width:100%; justify-content:center; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <h1>🛠️ 管理后台</h1>
+  <div class="nav-links">
+    <a href="/">首页</a>
+    <a href="/docs">API文档</a>
+    <a href="/admin.html" class="active">管理</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- 状态卡片 -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-card"><div class="label">数据文件</div><div class="value" id="statFiles">--</div><div class="sub" id="statDataSize"></div></div>
+    <div class="stat-card"><div class="label">备份数量</div><div class="value" id="statBackups">--</div><div class="sub" id="statLastBackup"></div></div>
+    <div class="stat-card"><div class="label">磁盘可用</div><div class="value" id="statDisk">--</div><div class="sub"></div></div>
+    <div class="stat-card"><div class="label">运行时间</div><div class="value" id="statUptime">--</div><div class="sub" id="statNode"></div></div>
+  </div>
+
+  <!-- 备份操作 -->
+  <div class="panel">
+    <h2><span class="icon">💾</span> 备份操作</h2>
+    <p style="color:var(--text2);font-size:13px;margin-bottom:12px;">备份数据文件到安全位置，支持完整备份和增量备份</p>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="doBackup('data')" id="btnBackupData">📊 备份数据</button>
+      <button class="btn btn-secondary" onclick="doBackup('full')" id="btnBackupFull">📦 完整备份</button>
+      <button class="btn btn-secondary" onclick="doBackup('incremental')" id="btnBackupIncr">🔄 增量备份</button>
+    </div>
+
+    <div class="progress-bar" id="backupProgress" style="display:none;"><div class="fill indeterminate"></div></div>
+    <div id="backupResult" style="margin-top:8px;font-size:13px;color:var(--green)"></div>
+  </div>
+
+  <!-- 备份列表 -->
+  <div class="panel">
+    <h2><span class="icon">📋</span> 备份历史</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>备份名称</th><th>时间</th><th>类型</th><th>大小</th><th>文件数</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="backupList">
+          <tr><td colspan="7" style="text-align:center;color:var(--text2);">加载中...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 系统信息 -->
+  <div class="panel">
+    <h2><span class="icon">ℹ️</span> 系统信息</h2>
+    <div id="sysInfo" style="font-size:13px;color:var(--text2);line-height:1.8;">加载中...</div>
+  </div>
+</div>
+
+<!-- 恢复确认弹窗 -->
+<div class="modal-backdrop" id="restoreModal">
+  <div class="modal">
+    <h3>⚠️ 确认恢复</h3>
+    <p>确定要从备份 <strong id="restoreName"></strong> 恢复数据吗？<br><br>
+    当前数据将被替换，建议先执行一次备份。</p>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="closeModal('restoreModal')">取消</button>
+      <button class="btn btn-danger" onclick="confirmRestore()">确认恢复</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = '/admin';
+
+// Toast 通知
+function toast(msg, type) {
+  type = type || 'info';
+  const el = document.createElement('div');
+  el.className = 'toast toast-' + type;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+// 格式化时间
+function fmtTime(iso) {
+  if (!iso) return '--';
+  const d = new Date(iso);
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+// 加载系统状态
+async function loadStatus() {
+  try {
+    const r = await fetch(API + '/status');
+    const d = await r.json();
+    if (!d.success) return;
+
+    const s = d.data;
+    document.getElementById('statFiles').textContent = s.data.jsonFiles;
+    document.getElementById('statDataSize').textContent = '大小: ' + (s.data.size || '未知');
+    document.getElementById('statBackups').textContent = s.backup.count;
+    document.getElementById('statLastBackup').textContent = s.backup.lastBackup ? '最近: ' + fmtTime(s.backup.lastBackup) : '暂无备份';
+    document.getElementById('statDisk').textContent = s.backup.diskFree || '--';
+    document.getElementById('statUptime').textContent = s.server.uptime;
+    document.getElementById('statNode').textContent = 'Node ' + s.server.nodeVersion;
+
+    document.getElementById('sysInfo').innerHTML =
+      `平台: ${s.server.platform} | CPU: ${s.server.cpus} 核 | 内存: ${s.server.memory}<br>` +
+      `数据路径: ${s.data.path}<br>` +
+      `备份路径: ${s.backup.path}`;
+  } catch (e) {
+    console.error('加载状态失败:', e);
+  }
+}
+
+// 加载备份列表
+async function loadBackups() {
+  try {
+    const r = await fetch(API + '/backups');
+    const d = await r.json();
+    const tbody = document.getElementById('backupList');
+
+    if (!d.success || !d.data.backups.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text2);padding:24px;">暂无备份记录</td></tr>';
+      return;
+    }
+
+    const typeLabels = { data_only: '数据', full: '完整', incremental: '增量' };
+    tbody.innerHTML = d.data.backups.map(b => {
+      const typeLabel = typeLabels[b.type] || b.type || '未知';
+      const typeTag = b.type === 'full' ? 'tag-green' : (b.type === 'incremental' ? 'tag-yellow' : '');
+      const validTag = b.valid ? '<span class="tag tag-green">正常</span>' : '<span class="tag tag-red">损坏</span>';
+      return `<tr>
+        <td><strong>${b.name}</strong></td>
+        <td>${fmtTime(b.time)}</td>
+        <td><span class="tag ${typeTag}">${typeLabel}</span></td>
+        <td>${b.sizeFormatted || '--'}</td>
+        <td>${b.jsonCount || '--'}</td>
+        <td>${validTag}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" onclick="askRestore('${b.name}')" ${!b.valid ? 'disabled' : ''}>恢复</button>
+        </td>
+      </tr>`;
+    }).join('');
+  } catch (e) {
+    document.getElementById('backupList').innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--red);">加载失败: ' + e.message + '</td></tr>';
+  }
+}
+
+// 执行备份
+async function doBackup(type) {
+  const labels = { data: '数据备份', full: '完整备份', incremental: '增量备份' };
+  const btnMap = { data: 'btnBackupData', full: 'btnBackupFull', incremental: 'btnBackupIncr' };
+  const btn = document.getElementById(btnMap[type]);
+  const progress = document.getElementById('backupProgress');
+  const result = document.getElementById('backupResult');
+
+  btn.disabled = true;
+  progress.style.display = 'block';
+  result.textContent = '正在备份...';
+
+  try {
+    const r = await fetch(API + '/backup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type })
+    });
+    const d = await r.json();
+
+    if (d.success) {
+      result.textContent = '✓ ' + labels[type] + '完成: ' + (d.data.backupName || '');
+      result.style.color = 'var(--green)';
+      toast(labels[type] + '成功！', 'success');
+      loadBackups();
+      loadStatus();
+    } else {
+      result.textContent = '✗ ' + (d.error || '备份失败');
+      result.style.color = 'var(--red)';
+      toast('备份失败: ' + (d.error || '未知错误'), 'error');
+    }
+  } catch (e) {
+    result.textContent = '✗ 网络错误: ' + e.message;
+    result.style.color = 'var(--red)';
+    toast('网络错误', 'error');
+  }
+
+  btn.disabled = false;
+  progress.style.display = 'none';
+}
+
+// 恢复确认
+let pendingRestore = null;
+function askRestore(name) {
+  pendingRestore = name;
+  document.getElementById('restoreName').textContent = name;
+  document.getElementById('restoreModal').classList.add('show');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+  pendingRestore = null;
+}
+async function confirmRestore() {
+  if (!pendingRestore) return;
+  closeModal('restoreModal');
+
+  toast('正在恢复备份...', 'info');
+  try {
+    const r = await fetch(API + '/restore', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ backupName: pendingRestore })
+    });
+    const d = await r.json();
+
+    if (d.success) {
+      toast('恢复任务已启动！服务将自动重启', 'success');
+    } else {
+      toast('恢复失败: ' + (d.error || '未知错误'), 'error');
+    }
+  } catch (e) {
+    toast('网络错误: ' + e.message, 'error');
+  }
+}
+
+// 页面加载
+loadStatus();
+loadBackups();
+
+// 每30秒自动刷新状态
+setInterval(() => {
+  loadStatus();
+  loadBackups();
+}, 30000);
+</script>
+</body>
+</html>
