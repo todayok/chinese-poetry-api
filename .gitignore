@@ -1,0 +1,21 @@
+# 依赖（由 npm install 安装）
+node_modules/
+
+# 诗词数据（体量大，由同步脚本拉取，不入库）
+data/
+
+# 运行缓存与日志
+.cache/
+*.log
+*.log.*
+
+# WorkBuddy 项目数据
+.workbuddy/
+
+# 本地测试页、截图与备份文件
+public/_*
+*.bak-*
+
+# 系统文件
+.DS_Store
+Thumbs.db

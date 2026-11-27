@@ -1,1900 +1,1404 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 中国诗词服务</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --success-color: #27ae60;
-            --warning-color: #f39c12;
-            --poetry-bg: #fffaf0;
-            --border-color: #ddd;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Noto Serif SC', serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            color: var(--dark-color);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        /* 头部样式 */
-        .header {
-            background: var(--primary-color);
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-            border-bottom: 5px solid var(--accent-color);
-            box-shadow: var(--shadow);
-            position: relative;
-            overflow: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诗 · 中国诗词</title>
+<meta name="description" content="收录唐诗、宋词、宋诗、诗经等古典诗词的开放数据库">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23A6362A'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23fff' font-family='serif'%3E诗%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F1E8;
+  --paper-light:#FBF9F3;
+  --paper-deep:#EDE8DA;
+  --ink:#26241F;
+  --ink-soft:#5F5A50;
+  --ink-faint:#9A9488;
+  --cinnabar:#A6362A;
+  --cinnabar-dark:#8C2C22;
+  --celadon:#6B7F70;
+  --line:#DED7C7;
+  --line-soft:#EAE4D7;
+  --shadow:0 2px 24px rgba(60,48,28,.045);
+  --shadow-hover:0 10px 40px rgba(60,48,28,.10);
+  --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --brush:'Ma Shan Zheng','Noto Serif SC','STKaiti','KaiTi',serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden}
+body{
+  font-family:var(--serif);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  background-image:radial-gradient(rgba(120,105,75,.035) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+svg{display:block}
 
-        .header-actions {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            gap: 1rem;
-        }
+/* ---------- 通用容器 ---------- */
+.wrap{max-width:1020px;margin:0 auto;padding:0 28px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-        .header-btn {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
+/* ---------- 顶部导航 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,241,232,.86);
+  backdrop-filter:saturate(160%) blur(14px);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.site-header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-seal{
+  width:34px;height:34px;border-radius:5px;background:var(--cinnabar);
+  display:grid;place-items:center;color:#FBF7EE;font-family:var(--brush);font-size:21px;
+  box-shadow:0 2px 8px rgba(166,54,42,.22);
+}
+.brand-name{font-size:18px;letter-spacing:.32em;font-weight:600}
+.brand-name small{display:block;font-size:10px;letter-spacing:.22em;color:var(--ink-faint);font-weight:400;line-height:1}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{
+  font-size:14px;letter-spacing:.08em;color:var(--ink-soft);
+  position:relative;padding:6px 0;transition:color .25s;
+}
+.nav a:hover{color:var(--cinnabar)}
+.nav a::after{
+  content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:var(--cinnabar);transition:right .3s var(--ease);
+}
+.nav a:hover::after{right:0}
+.nav-sep{width:1px;height:18px;background:var(--line)}
 
-        .header-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-        }
-        
-        .header::before {
-            content: "「詩詞」";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 10rem;
-            opacity: 0.05;
-            font-family: 'Ma Shan Zheng', cursive;
-            color: white;
-        }
-        
-        .header h1 {
-            font-size: 3.5rem;
-            margin-bottom: 0.5rem;
-            font-family: 'Ma Shan Zheng', cursive;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-        
-        .header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .version {
-            background: var(--accent-color);
-            color: white;
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            display: inline-block;
-            margin-top: 1rem;
-        }
-        
-        /* 统计卡片 */
-        .stats-section {
-            margin: 2rem 0;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-        
-        .stat-card {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-            border-left: 4px solid var(--secondary-color);
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .stat-card.tang {
-            border-left-color: #e74c3c;
-        }
-        
-        .stat-card.songci {
-            border-left-color: #3498db;
-        }
-        
-        .stat-card.songshi {
-            border-left-color: #9b59b6;
-        }
-        
-        .stat-card.classic {
-            border-left-color: #27ae60;
-        }
-        
-        .stat-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .stat-card h3 i {
-            font-size: 1.5rem;
-        }
-        
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: var(--secondary-color);
-            margin: 0.5rem 0;
-        }
-        
-        .stat-desc {
-            color: #666;
-            font-size: 0.95rem;
-        }
-        
-        /* API导航 */
-        .api-section {
-            background: white;
-            border-radius: 12px;
-            padding: 2rem;
-            margin: 2rem 0;
-            box-shadow: var(--shadow);
-        }
-        
-        .section-title {
-            font-size: 1.8rem;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .api-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.2rem;
-        }
-        
-        .api-card {
-            background: var(--light-color);
-            border-radius: 8px;
-            padding: 1.2rem;
-            transition: all 0.3s ease;
-            border: 1px solid var(--border-color);
-        }
-        
-        .api-card:hover {
-            background: #f8f9fa;
-            border-color: var(--secondary-color);
-        }
-        
-        .api-method {
-            display: inline-block;
-            padding: 0.3rem 0.8rem;
-            background: var(--success-color);
-            color: white;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            margin-bottom: 0.8rem;
-        }
-        
-        .api-method.get {
-            background: var(--success-color);
-        }
-        
-        .api-path {
-            font-family: 'Courier New', monospace;
-            background: #2c3e50;
-            color: white;
-            padding: 0.8rem;
-            border-radius: 6px;
-            margin: 0.8rem 0;
-            word-break: break-all;
-            font-size: 0.9rem;
-        }
-        
-        .api-desc {
-            color: #555;
-            font-size: 0.95rem;
-        }
-        
-        /* 快速测试区域 */
-        .test-section {
-            background: var(--poetry-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            margin: 2rem 0;
-            box-shadow: var(--shadow);
-            border: 1px solid #f0e6d3;
-        }
-        
-        .test-controls {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-        
-        .test-btn {
-            padding: 0.8rem 1.5rem;
-            background: var(--secondary-color);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: background 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .test-btn:hover {
-            background: #2980b9;
-        }
-        
-        .test-btn.random {
-            background: var(--accent-color);
-        }
-        
-        .test-btn.random:hover {
-            background: #c0392b;
-        }
-        
-        #test-result {
-            background: white;
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-top: 1rem;
-            max-height: 400px;
-            overflow-y: auto;
-            border: 1px solid var(--border-color);
-            font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-        }
-        
-        /* 诗词展示卡片 */
-        .poem-card {
-            background: white;
-            border-radius: 16px;
-            padding: 2.5rem;
-            margin: 2rem 0;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e0e0e0;
-            position: relative;
-            transition: all 0.3s ease;
-            background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
-        }
+/* ---------- Hero ---------- */
+.hero{padding:76px 0 40px;text-align:center}
+.hero-eyebrow{
+  font-size:12px;letter-spacing:.5em;color:var(--cinnabar);
+  text-indent:.5em;margin-bottom:14px;
+}
+.hero h1{
+  font-family:var(--brush);font-size:clamp(44px,7vw,72px);
+  font-weight:400;letter-spacing:.14em;line-height:1.15;
+  text-indent:.14em;margin-bottom:16px;
+}
+.hero-sub{color:var(--ink-faint);font-size:14px;letter-spacing:.22em;text-indent:.22em}
 
-        .poem-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-        }
+/* ---------- 诗笺 ---------- */
+.poem-stage{max-width:760px;margin:0 auto;position:relative;padding:0 8px}
+.paper{
+  position:relative;
+  background:var(--paper-light);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:60px 64px 52px;
+  box-shadow:var(--shadow);
+  transition:box-shadow .4s var(--ease),transform .4s var(--ease);
+  min-height:400px;
+}
+.paper::before{
+  content:'';position:absolute;inset:9px;
+  border:1px solid var(--line-soft);border-radius:2px;pointer-events:none;
+}
+.paper:hover{box-shadow:var(--shadow-hover)}
+.paper.fade{opacity:0;transform:translateY(10px)}
+.paper-in{animation:rise .55s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-        .poem-header {
-            text-align: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid #f0f0f0;
-        }
+.poem-top{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:22px}
+.tag{
+  font-size:12px;letter-spacing:.18em;color:var(--celadon);
+  border:1px solid var(--celadon);border-radius:2px;padding:3px 12px;
+}
+.tag-rhythm{color:var(--cinnabar);border-color:var(--cinnabar)}
+.poem-title{
+  font-family:var(--brush);font-size:clamp(30px,5vw,44px);
+  font-weight:400;letter-spacing:.1em;text-indent:.1em;
+  text-align:center;line-height:1.4;margin-bottom:12px;
+}
+.poem-byline{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  color:var(--ink-soft);font-size:14px;letter-spacing:.14em;margin-bottom:34px;
+}
+.poem-byline .dash{width:26px;height:1px;background:var(--line)}
+.poem-body{
+  text-align:center;font-size:clamp(18px,2.6vw,22px);
+  line-height:2.35;letter-spacing:.16em;color:var(--ink);
+  transition:all .5s var(--ease);
+}
+.poem-body p{margin:0}
+.poem-body p.chapter-line{color:var(--celadon);font-size:.66em;letter-spacing:.3em;line-height:2.1}
+.poem-body.vertical{
+  writing-mode:vertical-rl;text-orientation:upright;
+  height:430px;line-height:2.1;letter-spacing:.18em;
+  font-size:clamp(16px,2.1vw,19px);
+  text-align:left;overflow-x:auto;overflow-y:hidden;
+  margin:0 auto;padding:4px 0 4px 56px;
+  scrollbar-width:thin;
+}
+.poem-body.vertical p{white-space:nowrap;height:auto;margin:0}
+.paper:has(.poem-body.vertical) .seal{right:auto;left:38px;bottom:34px}
+.seal{
+  position:absolute;right:38px;bottom:34px;
+  width:46px;height:46px;background:var(--cinnabar);
+  color:#FBF7EE;font-family:var(--brush);font-size:26px;
+  display:grid;place-items:center;border-radius:3px;
+  transform:rotate(-6deg);opacity:.92;
+  box-shadow:0 3px 10px rgba(166,54,42,.2);
+}
+.poem-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.poem-tags span{font-size:11px;color:var(--ink-faint);letter-spacing:.1em}
+.poem-tags span::before{content:'#';color:var(--celadon);margin-right:2px}
 
-        .poem-title {
-            font-size: 2.2rem;
-            color: var(--primary-color);
-            margin-bottom: 0.8rem;
-            font-family: 'Ma Shan Zheng', cursive;
-            font-weight: bold;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
+/* ---------- 诗句操作 ---------- */
+.poem-actions{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:30px 0 0;
+}
+.act{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border:1px solid var(--line);
+  background:var(--paper-light);border-radius:3px;
+  font-size:13px;letter-spacing:.1em;color:var(--ink-soft);
+  cursor:pointer;transition:all .25s var(--ease);
+}
+.act .ico{width:16px;height:16px}
+.act:hover{border-color:var(--ink-soft);color:var(--ink);transform:translateY(-2px);box-shadow:var(--shadow)}
+.act.primary{background:var(--cinnabar);border-color:var(--cinnabar);color:#FBF7EE}
+.act.primary:hover{background:var(--cinnabar-dark);border-color:var(--cinnabar-dark);color:#fff}
+.act.on{color:var(--cinnabar);border-color:var(--cinnabar)}
+.act.on .ico{fill:rgba(166,54,42,.14)}
 
-        .poem-author {
-            font-size: 1.2rem;
-            color: #666;
-            font-style: italic;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-        }
+/* ---------- 分类条 ---------- */
+.category-wrap{margin:78px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.category{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+.category::-webkit-scrollbar{display:none}
+.cat-btn{
+  flex:0 0 auto;padding:11px 20px;border:none;background:none;
+  font-size:14px;letter-spacing:.16em;color:var(--ink-faint);
+  cursor:pointer;position:relative;transition:color .25s;white-space:nowrap;
+}
+.cat-btn:hover{color:var(--ink)}
+.cat-btn.active{color:var(--cinnabar)}
+.cat-btn.active::after{
+  content:'';position:absolute;left:20px;right:20px;bottom:-7px;height:2px;background:var(--cinnabar);
+}
 
-        .poem-dynasty {
-            background: var(--secondary-color);
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-style: normal;
-        }
+/* ---------- 搜索 ---------- */
+.search-section{padding:72px 0 8px;text-align:center}
+.sec-head{margin-bottom:26px}
+.sec-head h2{font-size:19px;font-weight:500;letter-spacing:.2em;text-indent:.2em;margin-bottom:8px}
+.sec-head p{font-size:13px;color:var(--ink-faint);letter-spacing:.1em}
+.search-box{
+  max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--ink-soft);padding:10px 4px;
+}
+.search-box .ico{width:20px;height:20px;color:var(--ink-faint);flex:0 0 auto}
+.search-box input{
+  flex:1;border:none;background:none;outline:none;
+  font-size:16px;letter-spacing:.08em;color:var(--ink);padding:4px 0;
+}
+.search-box input::placeholder{color:var(--ink-faint)}
+.search-box button{
+  border:none;background:none;color:var(--cinnabar);cursor:pointer;
+  font-size:14px;letter-spacing:.14em;padding:4px;white-space:nowrap;
+}
+.search-box button:hover{color:var(--cinnabar-dark)}
+.hints{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.hint{
+  font-size:12px;color:var(--ink-soft);border:1px solid var(--line);
+  border-radius:20px;padding:5px 15px;cursor:pointer;transition:all .25s;background:transparent;
+}
+.hint:hover{border-color:var(--celadon);color:var(--celadon)}
 
-        .poem-content {
-            font-size: 1.5rem;
-            line-height: 2.2;
-            text-align: center;
-            margin: 2rem 0;
-            padding: 2rem;
-            background: var(--poetry-bg);
-            border-radius: 12px;
-            border-left: 4px solid var(--accent-color);
-            white-space: pre-line;
-            font-family: 'Noto Serif SC', serif;
-            position: relative;
-        }
+/* 搜索结果 */
+.results{max-width:760px;margin:28px auto 0;text-align:left}
+.result-head{font-size:13px;color:var(--ink-faint);letter-spacing:.1em;margin-bottom:14px;display:flex;justify-content:space-between}
+.result-head button{border:none;background:none;color:var(--ink-faint);cursor:pointer;font-size:13px}
+.result-list{display:grid;gap:8px;max-height:420px;overflow-y:auto;padding-right:6px}
+.result-item{
+  border:1px solid var(--line-soft);background:var(--paper-light);
+  border-radius:3px;padding:14px 18px;cursor:pointer;transition:all .25s;
+  display:flex;align-items:baseline;gap:14px;
+}
+.result-item:hover{border-color:var(--cinnabar);transform:translateX(3px);box-shadow:var(--shadow)}
+.result-item .rt{font-size:15px;letter-spacing:.08em;color:var(--ink)}
+.result-item .ra{font-size:12px;color:var(--ink-faint);margin-left:auto;white-space:nowrap}
+.result-item .rp{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.empty{color:var(--ink-faint);font-size:14px;text-align:center;padding:24px}
 
-        .poem-content::before {
-            content: '"';
-            position: absolute;
-            top: -10px;
-            left: 20px;
-            font-size: 4rem;
-            color: var(--accent-color);
-            opacity: 0.3;
-            font-family: serif;
-        }
+/* ---------- 我想 ---------- */
+.wish-section{padding:78px 0 10px}
+.wish-box{max-width:820px;margin:26px auto 0}
+.wish-input-row{display:flex;gap:12px;align-items:stretch}
+.wish-input-row textarea{
+  flex:1;resize:vertical;min-height:78px;padding:15px 18px;
+  border:1px solid var(--line);border-radius:3px;background:var(--paper-light);
+  font-family:var(--serif);font-size:16px;line-height:1.7;color:var(--ink);
+  outline:none;transition:border-color .25s;
+}
+.wish-input-row textarea:focus{border-color:var(--cinnabar)}
+.wish-input-row textarea::placeholder{color:var(--ink-faint)}
+.wish-input-row .act{align-self:flex-end;height:46px;padding:0 24px;white-space:nowrap}
+.wish-hints{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.wish-hint{
+  font-size:12px;color:var(--ink-soft);border:1px solid var(--line);
+  border-radius:20px;padding:5px 15px;cursor:pointer;transition:all .25s;background:transparent;
+}
+.wish-hint:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.wish-words{
+  max-width:820px;margin:18px auto 0;padding:12px 16px;
+  border:1px dashed var(--line);border-radius:3px;background:var(--paper-light);
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+}
+.wish-words .ww-label{font-size:12px;color:var(--ink-faint);letter-spacing:.14em}
+.wish-words .ww-intent{font-size:12px;color:var(--ink-soft);margin-left:auto}
+.wish-word{
+  font-size:12px;color:var(--cinnabar);border:1px solid rgba(166,54,42,.3);
+  border-radius:20px;padding:3px 11px;background:rgba(166,54,42,.04);
+}
+.wish-status{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:16px;min-height:20px}
+.wish-results{max-width:900px;margin:26px auto 0}
+.wish-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-size:13px;color:var(--ink-faint);letter-spacing:.08em;margin-bottom:14px;flex-wrap:wrap;
+}
+.wish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wish-card{
+  border:1px solid var(--line-soft);background:var(--paper-light);border-radius:3px;
+  padding:14px 16px;cursor:pointer;transition:all .25s;text-align:left;
+}
+.wish-card:hover{border-color:var(--cinnabar);transform:translateY(-2px);box-shadow:var(--shadow)}
+.wish-card h4{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px;line-height:1.45}
+.wish-card .wm{font-size:11px;color:var(--ink-faint);margin-bottom:10px}
+.wish-card .wl{font-size:12px;color:var(--ink-soft);line-height:1.85;margin-bottom:9px}
+.wish-card mark{background:none;color:var(--cinnabar);font-weight:600}
+.wish-card .wh{display:flex;gap:6px;flex-wrap:wrap}
+.wish-card .wh span{font-size:10px;color:var(--celadon);border:1px solid var(--line);border-radius:2px;padding:1px 6px}
+.wish-more{display:block;margin:20px auto 0}
 
-        .poem-content::after {
-            content: '"';
-            position: absolute;
-            bottom: -40px;
-            right: 20px;
-            font-size: 4rem;
-            color: var(--accent-color);
-            opacity: 0.3;
-            font-family: serif;
-        }
+/* ---------- 登高摘星 ---------- */
+.authors-section{padding:78px 0 10px}
+.author-picker{
+  max-width:760px;margin:26px auto 0;display:flex;gap:12px;
+  justify-content:center;align-items:flex-end;flex-wrap:wrap;
+}
+.picker-field{display:flex;flex-direction:column;gap:7px;flex:1;min-width:200px}
+.picker-field label{font-size:11px;letter-spacing:.2em;color:var(--ink-faint);text-indent:.2em}
+.picker-field select{
+  width:100%;padding:10px 12px;border:1px solid var(--line);
+  background:var(--paper-light);border-radius:3px;
+  font-family:var(--serif);font-size:14px;color:var(--ink);outline:none;cursor:pointer;
+  transition:border-color .25s;
+}
+.picker-field select:focus{border-color:var(--cinnabar)}
+.picker-field select:disabled{color:var(--ink-faint);cursor:not-allowed;background:var(--paper-deep)}
+.picker-field .act{height:42px;white-space:nowrap}
+.author-summary{
+  max-width:760px;margin:18px auto 0;text-align:center;
+  font-size:13px;color:var(--ink-soft);letter-spacing:.08em;min-height:22px;
+}
+.author-summary strong{color:var(--cinnabar);font-weight:500}
+.author-works{
+  max-width:760px;margin:18px auto 0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;
+}
+.work-card{
+  border:1px solid var(--line-soft);background:var(--paper-light);
+  border-radius:3px;padding:15px 16px;cursor:pointer;transition:all .25s var(--ease);
+}
+.work-card:hover{border-color:var(--cinnabar);transform:translateY(-2px);box-shadow:var(--shadow)}
+.work-card h4{
+  font-size:14px;font-weight:500;letter-spacing:.06em;margin-bottom:6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.work-card p{
+  font-size:12px;color:var(--ink-faint);line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.work-card .wc-type{display:block;font-size:10px;color:var(--celadon);letter-spacing:.1em;margin-bottom:5px}
+.author-pager{
+  max-width:760px;margin:22px auto 0;display:flex;justify-content:center;
+  align-items:center;gap:16px;font-size:12px;color:var(--ink-faint);letter-spacing:.08em;
+}
+.author-pager .act{padding:7px 14px;font-size:12px}
+.author-pager .act:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 
-        /* 诗词操作按钮 */
-        .poem-actions {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
+/* ---------- 数据统计 ---------- */
+.stats-section{padding:86px 0 10px}
+.stats-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.stat{padding:30px 10px;text-align:center;position:relative}
+.stat+.stat::before{content:'';position:absolute;left:0;top:24px;bottom:24px;width:1px;background:var(--line-soft)}
+.stat-num{font-size:34px;font-weight:500;color:var(--cinnabar);line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.stat-label{font-size:12px;color:var(--ink-faint);letter-spacing:.2em;margin-top:12px}
 
-        .action-btn {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1.2rem;
-            border: 2px solid transparent;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: white;
-            color: #666;
-            font-family: inherit;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
+/* ---------- API ---------- */
+.api-section{padding:86px 0 20px}
+.api-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px}
+.api-card{
+  background:var(--paper-light);border:1px solid var(--line);border-radius:4px;
+  padding:24px 22px;transition:all .3s var(--ease);
+}
+.api-card:hover{border-color:var(--celadon);transform:translateY(-3px);box-shadow:var(--shadow)}
+.api-card .ico{width:22px;height:22px;color:var(--celadon);margin-bottom:16px}
+.api-card h3{font-size:16px;font-weight:500;letter-spacing:.12em;margin-bottom:8px}
+.api-card p{font-size:13px;color:var(--ink-soft);line-height:1.7}
+.api-card code{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;font-size:12px;color:var(--cinnabar)}
 
-        .action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
+/* ---------- 页脚 ---------- */
+.site-footer{border-top:1px solid var(--line);margin-top:90px;padding:36px 0 44px;text-align:center}
+.footer-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:18px}
+.footer-links a{font-size:13px;color:var(--ink-soft);letter-spacing:.08em;transition:color .25s}
+.footer-links a:hover{color:var(--cinnabar)}
+.footer-note{font-size:12px;color:var(--ink-faint);letter-spacing:.08em}
+.footer-note em{font-style:normal;color:var(--celadon)}
 
-        .action-btn.like {
-            border-color: #e74c3c;
-            color: #e74c3c;
-        }
+/* ---------- 提示 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:38px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--paper-light);font-size:13px;letter-spacing:.1em;
+  padding:11px 24px;border-radius:3px;opacity:0;pointer-events:none;
+  transition:all .3s var(--ease);z-index:100;box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.loading{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--cinnabar);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-        .action-btn.like:hover {
-            background: #e74c3c;
-            color: white;
-        }
+/* ---------- AI 解诗 ---------- */
+.ai-panel{margin:20px auto 0;max-width:760px}
+.ai-inner{
+  background:var(--paper-light);border:1px solid var(--line);
+  border-left:3px solid var(--cinnabar);border-radius:3px;
+  padding:24px 28px 20px;box-shadow:var(--shadow);animation:rise .45s var(--ease) both;
+}
+.ai-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ai-head h3{font-size:16px;font-weight:500;letter-spacing:.16em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ai-badge{
+  font-size:10px;letter-spacing:.06em;color:var(--celadon);
+  border:1px solid var(--celadon);border-radius:20px;padding:2px 8px;font-weight:400;
+}
+.ai-head p{font-size:12px;color:var(--ink-faint);margin-top:5px;letter-spacing:.06em}
+.ai-tools{display:flex;gap:6px;flex:0 0 auto}
+.ai-icon{
+  width:30px;height:30px;display:grid;place-items:center;
+  border:1px solid var(--line-soft);background:transparent;border-radius:3px;
+  color:var(--ink-soft);cursor:pointer;transition:all .25s;
+}
+.ai-icon:hover{color:var(--cinnabar);border-color:var(--cinnabar)}
+.ai-icon .ico{width:15px;height:15px}
+.ai-tabs{display:flex;gap:26px;border-bottom:1px solid var(--line-soft);margin:18px 0 14px}
+.ai-tab{
+  border:none;background:none;padding:6px 0 10px;cursor:pointer;position:relative;
+  font-size:13px;letter-spacing:.14em;color:var(--ink-faint);transition:color .25s;
+}
+.ai-tab:hover{color:var(--ink)}
+.ai-tab.active{color:var(--cinnabar)}
+.ai-tab.active::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cinnabar)}
+.ai-content{
+  font-size:14px;line-height:2.05;color:var(--ink-soft);
+  min-height:72px;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.ai-content .ai-hint{color:var(--ink-faint);font-size:13px}
+.ai-content .loading{margin-right:8px}
+.ai-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);
+  font-size:11px;color:var(--ink-faint);letter-spacing:.06em;
+}
+.ai-foot-acts{display:flex;gap:4px}
+.ai-foot button{
+  border:none;background:none;color:var(--celadon);cursor:pointer;
+  font-size:12px;letter-spacing:.08em;padding:4px 8px;
+}
+.ai-foot button:hover{color:var(--cinnabar)}
+.ai-settings label{display:block;font-size:12px;color:var(--ink-soft);letter-spacing:.08em;margin-top:14px}
+.ai-settings input{
+  display:block;width:100%;margin-top:6px;border:1px solid var(--line);
+  background:var(--paper);border-radius:3px;padding:9px 11px;
+  font-size:13px;color:var(--ink);outline:none;font-family:ui-monospace,Consolas,monospace;
+}
+.ai-settings input:focus{border-color:var(--celadon)}
+.ai-set-tip,.ai-set-note{font-size:12px;color:var(--ink-faint);line-height:1.8}
+.ai-set-tip{margin-bottom:4px}
+.ai-set-tip a{color:var(--cinnabar);border-bottom:1px solid currentColor}
+.ai-set-note{margin-top:12px}
+.ai-settings{max-height:88vh;overflow-y:auto}
 
-        .action-btn.like.active {
-            background: #e74c3c;
-            color: white;
-        }
+/* ---------- 笔记浮层 ---------- */
+.overlay{position:fixed;inset:0;background:rgba(38,36,31,.4);display:none;place-items:center;z-index:80;padding:20px;backdrop-filter:blur(2px)}
+.overlay.open{display:grid}
+.note-modal{background:var(--paper-light);border:1px solid var(--line);border-radius:5px;width:min(480px,100%);padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.note-modal h3{font-size:17px;font-weight:500;letter-spacing:.14em;margin-bottom:18px}
+.note-modal textarea{
+  width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);
+  background:var(--paper);border-radius:3px;padding:14px;font-size:14px;line-height:1.8;
+  color:var(--ink);outline:none;
+}
+.note-modal textarea:focus{border-color:var(--celadon)}
+.note-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 
-        .action-btn.dislike {
-            border-color: #95a5a6;
-            color: #95a5a6;
-        }
-
-        .action-btn.dislike:hover {
-            background: #95a5a6;
-            color: white;
-        }
-
-        .action-btn.dislike.active {
-            background: #95a5a6;
-            color: white;
-        }
-
-        .action-btn.favorite {
-            border-color: #f39c12;
-            color: #f39c12;
-        }
-
-        .action-btn.favorite:hover {
-            background: #f39c12;
-            color: white;
-        }
-
-        .action-btn.favorite.active {
-            background: #f39c12;
-            color: white;
-        }
-
-        .action-btn.share {
-            border-color: #3498db;
-            color: #3498db;
-        }
-
-        .action-btn.share:hover {
-            background: #3498db;
-            color: white;
-        }
-
-        .action-btn.note {
-            border-color: #9b59b6;
-            color: #9b59b6;
-        }
-
-        .action-btn.note:hover {
-            background: #9b59b6;
-            color: white;
-        }
-
-        .action-btn.note.active {
-            background: #9b59b6;
-            color: white;
-        }
-
-        /* 笔记区域 */
-        .notes-section {
-            margin-top: 2rem;
-            padding: 1.5rem;
-            background: #f8f9fa;
-            border-radius: 12px;
-            border: 1px solid #e9ecef;
-        }
-
-        .notes-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .notes-title {
-            font-size: 1.2rem;
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-
-        .note-textarea {
-            width: 100%;
-            min-height: 120px;
-            padding: 1rem;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: 'Noto Serif SC', serif;
-            font-size: 1rem;
-            line-height: 1.6;
-            resize: vertical;
-            background: white;
-        }
-
-        .note-textarea:focus {
-            outline: none;
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
-        }
-
-        .note-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .note-btn {
-            padding: 0.5rem 1rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            background: white;
-            color: #666;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .note-btn:hover {
-            background: #f8f9fa;
-            border-color: #adb5bd;
-        }
-
-        .note-btn.save {
-            background: var(--success-color);
-            color: white;
-            border-color: var(--success-color);
-        }
-
-        .note-btn.save:hover {
-            background: #229954;
-        }
-
-        .note-btn.cancel {
-            background: #e74c3c;
-            color: white;
-            border-color: #e74c3c;
-        }
-
-        .note-btn.cancel:hover {
-            background: #c0392b;
-        }
-
-        /* 多首诗词卡片展示 */
-        .poems-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .poem-card-small {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e0e0e0;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .poem-card-small:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .poem-card-small.selected {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
-        }
-
-        .poem-card-small .poem-title {
-            font-size: 1.3rem;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-            font-family: 'Ma Shan Zheng', cursive;
-        }
-
-        .poem-card-small .poem-author {
-            font-size: 0.9rem;
-            color: #666;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .poem-card-small .poem-dynasty {
-            background: var(--secondary-color);
-            color: white;
-            padding: 0.2rem 0.5rem;
-            border-radius: 12px;
-            font-size: 0.7rem;
-        }
-
-        .poem-card-small .poem-content {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #444;
-            margin-bottom: 1rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 4;
-            -webkit-box-orient: vertical;
-            /* Standard properties for better browser support */
-            display: -webkit-box;
-            display: -moz-box;
-            display: box;
-            -webkit-line-clamp: 4;
-            -moz-line-clamp: 4;
-            line-clamp: 4;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: pre-line;
-            /* Fallback for browsers that don't support line-clamp */
-            max-height: 6.4em; /* 4 lines * 1.6 line-height */
-        }
-
-        .poem-card-small .poem-actions {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .poem-card-small .action-btn {
-            padding: 0.4rem 0.8rem;
-            font-size: 0.8rem;
-        }
-
-        /* 名家选择器 */
-        .poet-selector {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow);
-            border: 1px solid #e0e0e0;
-        }
-
-        .poet-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .poet-btn {
-            padding: 0.8rem 1rem;
-            background: white;
-            border: 2px solid var(--border-color);
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            text-align: center;
-            font-family: 'Ma Shan Zheng', cursive;
-        }
-
-        .poet-btn:hover {
-            background: #f8f9fa;
-            border-color: var(--secondary-color);
-        }
-
-        .poet-btn.active {
-            background: var(--secondary-color);
-            color: white;
-            border-color: var(--secondary-color);
-        }
-
-        /* JSON结果区域 - 隐藏或缩小 */
-        #test-result {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-top: 1rem;
-            max-height: 200px;
-            overflow-y: auto;
-            border: 1px solid #e9ecef;
-            font-family: 'Courier New', monospace;
-            font-size: 0.8rem;
-            color: #6c757d;
-        }
-        
-        /* 底部 */
-        .footer {
-            text-align: center;
-            padding: 2rem 0;
-            color: #666;
-            border-top: 1px solid var(--border-color);
-            margin-top: 3rem;
-        }
-        
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 1rem 0;
-        }
-        
-        .footer-links a {
-            color: var(--secondary-color);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        
-        .footer-links a:hover {
-            color: var(--accent-color);
-            text-decoration: underline;
-        }
-        
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2.5rem;
-            }
-            
-            .api-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .test-controls {
-                flex-direction: column;
-            }
-            
-            .test-btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-        
-        /* 加载动画 */
-        .loader {
-            display: none;
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid var(--secondary-color);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* 高亮样式 */
-        .highlight {
-            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-    </style>
+/* ---------- 响应式 ---------- */
+@media(max-width:720px){
+  .wrap{padding:0 18px}
+  .nav{gap:14px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:12px;white-space:nowrap}.nav-sep{display:none}
+  .brand-name{font-size:15px}
+  .brand-name small{font-size:8px}
+  .hero-eyebrow,.hero-sub{letter-spacing:.12em;text-indent:.12em;padding:0 10px;font-size:12px}
+  .hero h1{font-size:46px}
+  .poem-stage{padding:0}
+  .paper{padding:34px 22px 30px}
+  .poem-body{font-size:15px;letter-spacing:.06em;line-height:2.2;overflow-wrap:anywhere}
+  .poem-title{font-size:clamp(20px,5.8vw,27px);letter-spacing:.02em;text-indent:0;overflow-wrap:anywhere;word-break:break-all}
+  .poem-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  .act{padding:8px 4px;font-size:12px;justify-content:center}
+  .hero{padding:52px 0 28px}
+  .paper{padding:40px 26px 38px;min-height:340px}
+  .poem-body.vertical{height:300px}
+  .seal{right:24px;bottom:24px;width:40px;height:40px;font-size:22px}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3)::before{display:none}
+  .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .api-section,.stats-section,.category-wrap{margin-top:56px}
+  .search-section{padding-top:56px}
+  .wish-section{padding-top:56px}
+  .wish-input-row{flex-direction:column}
+  .wish-input-row .act{align-self:stretch;height:44px}
+  .wish-grid{grid-template-columns:1fr}
+  .wish-words .ww-intent{margin-left:0;width:100%}
+  .author-picker{flex-direction:column;align-items:stretch}
+  .picker-field{min-width:0}
+  .author-works{grid-template-columns:1fr}
+  .authors-section{padding-top:56px}
+  .ai-inner{padding:18px 16px 16px}
+  .ai-head h3{font-size:14px}
+  .ai-head p{font-size:11px}
+  .ai-tabs{gap:20px}
+  .ai-content{font-size:13px}
+  .ai-foot{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-    <div class="header">
-        <div class="header-actions">
-            <a href="/my-collections.html" class="header-btn">
-                <i class="fas fa-bookmark"></i> 我的收藏
-            </a>
-        </div>
-        <div class="container">
-            <h1><i class="fas fa-book"></i> 中国诗词</h1>
-            <p>最全中国诗词数据库服务 · 收录从先秦到清代的诗词歌赋</p>
-            <div class="version">版本 2.0.0</div>
-        </div>
+
+<!-- SVG 图标 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14.2 9l6.8 2-6.8 2-2.2 6.5L9.8 13 3 11l6.8-2zM19 2.5v3M17.5 4h3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2 2-.06-.06A1.7 1.7 0 0 0 15.9 18.5a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-2.8v-.8a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.4l-.06.06-2-2 .06-.06A1.7 1.7 0 0 0 7 15a1.7 1.7 0 0 0-1.6-1H4.6v-2.8h.8a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.4-1.9L6.5 8.2l2-2 .06.06A1.7 1.7 0 0 0 10.4 6a1.7 1.7 0 0 0 1-1.6V4.6h2.8v.8a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.4l.06-.06 2 2-.06.06A1.7 1.7 0 0 0 18.1 10a1.7 1.7 0 0 0 1.6 1h.8v2.8h-.8a1.7 1.7 0 0 0-1.3 1.2z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-seal">诗</span>
+      <span class="brand-name">中国诗词<small>POETRY ARCHIVE</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#appreciate">赏诗</a>
+      <a href="#search">寻句</a>
+      <a href="#wish">我想</a>
+      <a href="#authors">摘星</a>
+      <a href="#data">典籍</a>
+      <a href="#api">接口</a>
+      <span class="nav-sep"></span>
+      <a href="/my-collections.html">我的收藏</a>
+      <a href="/docs">文档</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero + 诗笺 -->
+  <section class="hero" id="appreciate">
+    <div class="wrap">
+      <div class="hero-eyebrow">一 字 一 句 · 皆 是 山 河</div>
+      <h1>每日一诗</h1>
+      <p class="hero-sub">从唐诗到宋词，与千年前的灵魂不期而遇</p>
     </div>
 
-        <div class="container">
-        <!-- 随心而动 -->
-        <div class="test-section">
-            <h2 class="section-title"><i class="fas fa-vial"></i> 随心而动</h2>
-            <div class="test-controls">
-                <button class="test-btn" onclick="testEndpoint('/tangshi/random')">
-                    <i class="fas fa-random"></i> 唐诗随意
-                </button>
-                <button class="test-btn" onclick="testEndpoint('/songci/random')">
-                    <i class="fas fa-random"></i> 宋词随意
-                </button>
-                <button class="test-btn" onclick="showFamousPoets()">
-                    <i class="fas fa-user"></i> 名家力作
-                </button>
-                <button class="test-btn" onclick="testEndpoint('/search/明月')">
-                    <i class="fas fa-search"></i> 搜索明月
-                </button>
-                <button class="test-btn random" onclick="testRandomPoem()">
-                    <i class="fas fa-magic"></i> 随心而动
-                </button>
-            </div>
-
-            <!-- 名家选择器 -->
-            <div class="poet-selector" id="poet-selector" style="display: none;">
-                <h3 style="margin-bottom: 1rem; color: var(--primary-color);">
-                    <i class="fas fa-crown"></i> 选择您喜爱的名家
-                </h3>
-                <div class="poet-grid" id="poet-grid">
-                    <!-- 名家按钮将通过JS动态生成 -->
-                </div>
-            </div>
-
-            <!-- 多首诗词展示区域 -->
-            <div class="poems-grid" id="poems-grid" style="display: none;">
-                <!-- 诗词卡片将通过JS动态生成 -->
-            </div>
-            
-            <div id="test-result"></div>
-            <div class="loader" id="loader"></div>
+    <div class="poem-stage">
+      <article class="paper" id="paper">
+        <div class="poem-top">
+          <span class="tag" id="poemType">唐诗</span>
+          <span class="tag tag-rhythm" id="poemRhythm" style="display:none"></span>
         </div>
+        <h2 class="poem-title" id="poemTitle">静夜思</h2>
+        <div class="poem-byline"><span class="dash"></span><span id="poemAuthor">李白</span><span class="dash"></span></div>
+        <div class="poem-body" id="poemBody"><p>床前明月光，疑是地上霜。</p><p>举头望明月，低头思故乡。</p></div>
+        <div class="poem-tags" id="poemTags"></div>
+        <div class="seal">诗</div>
+      </article>
 
-        <!-- 诗词展示卡片 -->
-        <div class="poem-card" id="poem-card" style="display: none;">
-            <div class="poem-header">
-                <h2 class="poem-title" id="display-title"></h2>
-                <div class="poem-author" id="display-author"></div>
-            </div>
-            
-            <div class="poem-content" id="display-content"></div>
-            
-            <div class="poem-actions">
-                <button class="action-btn like" onclick="handleAction('like')" id="like-btn">
-                    <i class="fas fa-heart"></i> 
-                    <span id="like-text">喜欢</span>
-                </button>
-                <button class="action-btn dislike" onclick="handleAction('dislike')" id="dislike-btn">
-                    <i class="fas fa-thumbs-down"></i>
-                    <span id="dislike-text">不喜欢</span>
-                </button>
-                <button class="action-btn favorite" onclick="handleAction('favorite')" id="favorite-btn">
-                    <i class="fas fa-star"></i>
-                    <span id="favorite-text">收藏</span>
-                </button>
-                <button class="action-btn share" onclick="handleAction('share')" id="share-btn">
-                    <i class="fas fa-share-alt"></i>
-                    <span>分享</span>
-                </button>
-                <button class="action-btn note" onclick="toggleNotes()" id="note-btn">
-                    <i class="fas fa-pen"></i>
-                    <span id="note-text">笔记</span>
-                </button>
-            </div>
+      <div class="poem-actions">
+        <button class="act primary" id="btnNext"><svg class="ico"><use href="#i-refresh"/></svg>换一首</button>
+        <button class="act" id="btnAI"><svg class="ico"><use href="#i-spark"/></svg>AI 解诗</button>
+        <button class="act" id="btnLike"><svg class="ico"><use href="#i-heart"/></svg><span>喜欢</span></button>
+        <button class="act" id="btnFav"><svg class="ico"><use href="#i-star"/></svg><span>收藏</span></button>
+        <button class="act" id="btnNote"><svg class="ico"><use href="#i-pen"/></svg>笔记</button>
+        <button class="act" id="btnRead"><svg class="ico"><use href="#i-volume"/></svg>朗读</button>
+        <button class="act" id="btnVertical"><svg class="ico"><use href="#i-columns"/></svg><span>竖排</span></button>
+        <button class="act" id="btnShare"><svg class="ico"><use href="#i-share"/></svg>分享</button>
+      </div>
 
-            <!-- 笔记区域 -->
-            <div class="notes-section" id="notes-section" style="display: none;">
-                <div class="notes-header">
-                    <div class="notes-title">
-                        <i class="fas fa-book"></i> 我的笔记
-                    </div>
-                </div>
-                <textarea class="note-textarea" id="note-textarea" placeholder="写下您对这首诗词的想法..."></textarea>
-                <div class="note-actions">
-                    <button class="note-btn cancel" onclick="cancelNote()">
-                        <i class="fas fa-times"></i> 取消
-                    </button>
-                    <button class="note-btn save" onclick="saveNote()">
-                        <i class="fas fa-save"></i> 保存笔记
-                    </button>
-                </div>
+      <!-- AI 解诗 -->
+      <section class="ai-panel" id="aiPanel" hidden>
+        <div class="ai-inner">
+          <div class="ai-head">
+            <div>
+              <h3>AI 解诗 <span class="ai-badge" id="aiBadge">免费通道</span></h3>
+              <p>白话译文 · 赏析 · 字词注释，由 AI 生成，仅供参考</p>
             </div>
-
-            <div style="text-align: center; margin-top: 1.5rem;">
-                <button class="test-btn" onclick="showAnother()">
-                    <i class="fas fa-redo"></i> 换一首
-                </button>
+            <div class="ai-tools">
+              <button class="ai-icon" id="btnAiSettings" title="通道设置" aria-label="通道设置"><svg class="ico"><use href="#i-settings"/></svg></button>
+              <button class="ai-icon" id="btnAiClose" title="收起" aria-label="收起">×</button>
             </div>
+          </div>
+          <div class="ai-tabs" id="aiTabs">
+            <button class="ai-tab active" data-tab="translation">白话</button>
+            <button class="ai-tab" data-tab="appreciation">赏析</button>
+            <button class="ai-tab" data-tab="notes">注释</button>
+          </div>
+          <div class="ai-content" id="aiContent"><span class="ai-hint">正在准备解读…</span></div>
+          <div class="ai-foot">
+            <span id="aiMeta"></span>
+            <div class="ai-foot-acts">
+              <button id="btnAiCopy">复制</button>
+              <button id="btnAiRefresh">重新解读</button>
+            </div>
+          </div>
         </div>
-
-        <!-- 统计信息 -->
-        <div class="stats-section">
-            <h2 class="section-title"><i class="fas fa-chart-bar"></i> 数据统计</h2>
-            <div class="stats-grid" id="stats-container">
-                <!-- 统计信息通过JS动态加载 -->
-            </div>
-        </div>
-
-        <!-- API导航 -->
-        <div class="api-section">
-            <h2 class="section-title"><i class="fas fa-code"></i> API接口文档</h2>
-            <div class="api-grid" id="api-list">
-                <!-- API列表通过JS动态加载 -->
-            </div>
-        </div>
-
+      </section>
     </div>
+  </section>
 
-    <div class="footer">
-        <div class="container">
-            <p>基于 <span class="highlight">chinese-poetry</span> 项目构建 · 数据完全开源免费</p>
-            <div class="footer-links">
-                <a href="/my-collections.html"><i class="fas fa-bookmark"></i> 我的收藏</a>
-                <a href="/docs" target="_blank"><i class="fas fa-book"></i> 完整文档</a>
-                <a href="/health" target="_blank"><i class="fas fa-heartbeat"></i> 服务状态</a>
-                <a href="/stats" target="_blank"><i class="fas fa-chart-pie"></i> 详细统计</a>
-                <a href="https://github.com/chinese-poetry/chinese-poetry" target="_blank">
-                    <i class="fab fa-github"></i> 数据源
-                </a>
-            </div>
-            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
-                © 2023 中文诗词API · 运行于: <span id="server-url"></span>
-            </p>
-        </div>
+  <!-- 分类 -->
+  <div class="category-wrap">
+    <div class="wrap">
+      <div class="category" id="category">
+        <button class="cat-btn active" data-type="">随心</button>
+        <button class="cat-btn" data-type="tangshi">唐诗</button>
+        <button class="cat-btn" data-type="songci">宋词</button>
+        <button class="cat-btn" data-type="songshi">宋诗</button>
+        <button class="cat-btn" data-type="shijing">诗经</button>
+        <button class="cat-btn" data-type="chuci">楚辞</button>
+        <button class="cat-btn" data-type="lunyu">论语</button>
+        <button class="cat-btn" data-type="mengxue">蒙学</button>
+        <button class="cat-btn" data-type="youmengying">幽梦影</button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // 当前服务器地址
-        const serverUrl = window.location.origin;
-        document.getElementById('server-url').textContent = serverUrl;
+  <!-- 搜索 -->
+  <section class="search-section" id="search">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>寻 句</h2>
+        <p>输入字词、诗人或篇名，在三十万首诗词中打捞</p>
+      </div>
+      <div class="search-box">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input type="text" id="searchInput" placeholder="如：明月、李白、大江东去…" autocomplete="off">
+        <button id="btnSearch">搜索</button>
+      </div>
+      <div class="hints">
+        <button class="hint" data-kw="明月">明月</button>
+        <button class="hint" data-kw="春风">春风</button>
+        <button class="hint" data-kw="李白">李白</button>
+        <button class="hint" data-kw="思乡">思乡</button>
+        <button class="hint" data-kw="大江东去">大江东去</button>
+      </div>
+      <div class="results" id="results" style="display:none"></div>
+    </div>
+  </section>
 
-        // 当前显示的诗词
-        let currentPoem = null;
+  <!-- 我想 -->
+  <section class="wish-section" id="wish">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>我 想</h2>
+        <p>写下意象、笔名或一句话，AI 拆成检索词，在八部文集里替你找</p>
+      </div>
+      <div class="wish-box">
+        <div class="wish-input-row">
+          <textarea id="wishInput" rows="2" placeholder="如：流光，想找个做笔名的出处" autocomplete="off"></textarea>
+          <button class="act primary" id="btnWish"><svg class="ico"><use href="#i-search"/></svg>去找</button>
+        </div>
+        <div class="wish-hints">
+          <button class="wish-hint" data-w="流光">流光</button>
+          <button class="wish-hint" data-w="形容时光飞逝的意象">时光飞逝</button>
+          <button class="wish-hint" data-w="清冷孤高的笔名">清冷笔名</button>
+          <button class="wish-hint" data-w="写月亮与思乡的诗">月与乡愁</button>
+        </div>
+      </div>
+      <div class="wish-words" id="wishWords" hidden></div>
+      <div class="wish-status" id="wishStatus" hidden></div>
+      <div class="wish-results" id="wishResults"></div>
+    </div>
+  </section>
 
-        // 本地存储键名
-        const STORAGE_KEYS = {
-            likes: 'poetry_likes',
-            dislikes: 'poetry_dislikes', 
-            favorites: 'poetry_favorites',
-            notes: 'poetry_notes'
-        };
+  <!-- 登高摘星 -->
+  <section class="authors-section" id="authors">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center">
+        <h2>登 高 摘 星</h2>
+        <p>择一朝一代，寻一位作者，把他笔下的山河慢慢读完</p>
+      </div>
+      <div class="author-picker">
+        <div class="picker-field">
+          <label for="authorType">选择文集</label>
+          <select id="authorType">
+            <option value="">请选择文集</option>
+            <option value="tangshi">唐诗</option>
+            <option value="songci">宋词</option>
+            <option value="songshi">宋诗</option>
+            <option value="nalan">纳兰性德词</option>
+            <option value="yuanqu">元曲</option>
+            <option value="caocao">曹操诗集</option>
+            <option value="wudai">五代诗词</option>
+            <option value="youmengying">幽梦影</option>
+            <option value="shuimo">水墨唐诗</option>
+            <option value="yuding">御定全唐詩</option>
+            <option value="shijing">诗经</option>
+            <option value="lunyu">论语</option>
+            <option value="chuci">楚辞</option>
+            <option value="mengxue">蒙学</option>
+            <option value="sishuwujing">四书五经</option>
+            <option value="all">全部文集</option>
+          </select>
+        </div>
+        <div class="picker-field">
+          <label for="authorName">选择作者</label>
+          <select id="authorName" disabled><option value="">请先选择文集</option></select>
+        </div>
+        <button class="act" id="btnRandomAuthor" disabled>随机作者</button>
+      </div>
+      <div class="author-summary" id="authorSummary"></div>
+      <div class="author-works" id="authorWorks" style="display:none"></div>
+      <div class="author-pager" id="authorPager" style="display:none">
+        <button class="act" id="btnPrevPage">上一页</button>
+        <span id="pageInfo"></span>
+        <button class="act" id="btnNextPage">下一页</button>
+      </div>
+    </div>
+  </section>
 
-        // 获取本地存储数据
-        function getStorageData(key) {
-            try {
-                return JSON.parse(localStorage.getItem(key) || '{}');
-            } catch {
-                return {};
-            }
-        }
+  <!-- 统计 -->
+  <section class="stats-section" id="data">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center">
+        <h2>典 籍 概 览</h2>
+        <p>数据取自开源项目 chinese-poetry，完全免费开放</p>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><div class="stat-num" id="sTotal">—</div><div class="stat-label">收录诗词</div></div>
+        <div class="stat"><div class="stat-num" id="sTang">—</div><div class="stat-label">唐诗</div></div>
+        <div class="stat"><div class="stat-num" id="sCi">—</div><div class="stat-label">宋词</div></div>
+        <div class="stat"><div class="stat-num" id="sShi">—</div><div class="stat-label">宋诗</div></div>
+      </div>
+    </div>
+  </section>
 
-        // 保存本地存储数据
-        function setStorageData(key, data) {
-            localStorage.setItem(key, JSON.stringify(data));
-        }
+  <!-- API -->
+  <section class="api-section" id="api">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center">
+        <h2>接 口</h2>
+        <p>RESTful 设计，一行代码即可接入你的应用</p>
+      </div>
+      <div class="api-grid">
+        <a class="api-card" href="/docs">
+          <svg class="ico"><use href="#i-book"/></svg>
+          <h3>接口文档</h3>
+          <p>完整的端点说明与示例，涵盖检索、作者、统计等 <code>40+</code> 个接口。</p>
+        </a>
+        <a class="api-card" href="/random" target="_blank">
+          <svg class="ico"><use href="#i-refresh"/></svg>
+          <h3>随机获取</h3>
+          <p><code>GET /random</code> 加权随机返回一首诗，也支持按类型指定。</p>
+        </a>
+        <a class="api-card" href="/stats" target="_blank">
+          <svg class="ico"><use href="#i-chart"/></svg>
+          <h3>数据统计</h3>
+          <p><code>GET /stats</code> 查看各类别作品数、作者数与更新信息。</p>
+        </a>
+        <a class="api-card" href="/examples">
+          <svg class="ico"><use href="#i-code"/></svg>
+          <h3>调用示例</h3>
+          <p>JavaScript、Python、cURL 多语言示例，开箱即用。</p>
+        </a>
+        <a class="api-card" href="#appreciate">
+          <svg class="ico"><use href="#i-spark"/></svg>
+          <h3>AI 解诗</h3>
+          <p><code>POST /api/ai/explain</code> 白话译文、赏析与字词注释，免费通道开箱即用。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
 
-        // 获取诗词唯一ID
-        function getPoemId(poem) {
-            return `${poem._type || 'unknown'}_${poem.title}_${poem.author || 'unknown'}`;
-        }
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="/my-collections.html">我的收藏</a>
+      <a href="/docs">完整文档</a>
+      <a href="/health">服务状态</a>
+      <a href="/examples">调用示例</a>
+      <a href="https://github.com/chinese-poetry/chinese-poetry" target="_blank">数据源</a>
+    </div>
+    <p class="footer-note">基于 <em>chinese-poetry</em> 构建 · 数据开源免费 · © 2026 刘光永</p>
+  </div>
+</footer>
 
-        // 更新操作按钮状态
-        function updateActionButtons() {
-            if (!currentPoem) return;
+<div class="toast" id="toast"></div>
 
-            const poemId = getPoemId(currentPoem);
-            const likes = getStorageData(STORAGE_KEYS.likes);
-            const dislikes = getStorageData(STORAGE_KEYS.dislikes);
-            const favorites = getStorageData(STORAGE_KEYS.favorites);
-            const notes = getStorageData(STORAGE_KEYS.notes);
+<div class="overlay" id="noteOverlay">
+  <div class="note-modal">
+    <h3>随手记</h3>
+    <textarea id="noteText" placeholder="写下此刻的心绪…"></textarea>
+    <div class="note-actions">
+      <button class="act" id="noteCancel">取消</button>
+      <button class="act primary" id="noteSave">保存</button>
+    </div>
+  </div>
+</div>
 
-            // 更新喜欢按钮
-            const likeBtn = document.getElementById('like-btn');
-            if (likes[poemId]) {
-                likeBtn.classList.add('active');
-                document.getElementById('like-text').textContent = '已喜欢';
-            } else {
-                likeBtn.classList.remove('active');
-                document.getElementById('like-text').textContent = '喜欢';
-            }
+<div class="overlay" id="aiSettingsOverlay">
+  <div class="note-modal ai-settings">
+    <h3>AI 通道设置</h3>
+    <p class="ai-set-tip">留空即使用免费通道，无需注册（约 45 秒一次）。想要更快更稳，可在 <a href="https://open.bigmodel.cn/" target="_blank">智谱开放平台</a> 免费申请 GLM-Flash 密钥，永久免费。</p>
+    <label>接口地址
+      <input id="aiBase" placeholder="https://open.bigmodel.cn/api/paas/v4/chat/completions" spellcheck="false">
+    </label>
+    <label>模型名称
+      <input id="aiModel" placeholder="glm-4-flash" spellcheck="false">
+    </label>
+    <label>API Key
+      <input id="aiKey" type="password" placeholder="留空使用免费通道" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="ai-set-note">密钥只保存在本机浏览器，不写入服务器。硅基流动可用 <code>https://api.siliconflow.cn/v1</code> 配合免费小模型。</p>
+    <div class="note-actions">
+      <button class="act" id="aiSetClear">清除</button>
+      <button class="act" id="aiSetCancel">取消</button>
+      <button class="act primary" id="aiSetSave">保存</button>
+    </div>
+  </div>
+</div>
 
-            // 更新不喜欢按钮
-            const dislikeBtn = document.getElementById('dislike-btn');
-            if (dislikes[poemId]) {
-                dislikeBtn.classList.add('active');
-                document.getElementById('dislike-text').textContent = '已不喜欢';
-            } else {
-                dislikeBtn.classList.remove('active');
-                document.getElementById('dislike-text').textContent = '不喜欢';
-            }
+<script>
+(function(){
+  'use strict';
+  const API = '';
+  const TYPE_LABEL = {
+    tangshi:'唐诗', songci:'宋词', songshi:'宋诗', shijing:'诗经', chuci:'楚辞',
+    lunyu:'论语', mengxue:'蒙学', youmengying:'幽梦影', wudai:'五代诗词', yuanqu:'元曲',
+    nalan:'纳兰词', caocao:'曹操诗集', shuimo:'水墨唐诗',
+    yuding:'御定全唐詩', sishuwujing:'四书五经'
+  };
+  const KEYS = {likes:'poetry_likes',dislikes:'poetry_dislikes',favorites:'poetry_favorites',notes:'poetry_notes'};
+  const AI_STORE = 'poetry_ai_config';
 
-            // 更新收藏按钮
-            const favoriteBtn = document.getElementById('favorite-btn');
-            if (favorites[poemId]) {
-                favoriteBtn.classList.add('active');
-                document.getElementById('favorite-text').textContent = '已收藏';
-            } else {
-                favoriteBtn.classList.remove('active');
-                document.getElementById('favorite-text').textContent = '收藏';
-            }
+  const $ = id => document.getElementById(id);
+  let currentPoem = null;
+  let currentType = '';
+  let searchResults = [];
+  let aiData = null, aiTab = 'translation', aiLoading = false, aiSeq = 0, aiOpen = false;
 
-            // 更新笔记按钮和内容
-            const noteBtn = document.getElementById('note-btn');
-            const noteContent = notes[poemId];
-            if (noteContent && noteContent.trim()) {
-                noteBtn.classList.add('active');
-                document.getElementById('note-text').textContent = '查看笔记';
-            } else {
-                noteBtn.classList.remove('active');
-                document.getElementById('note-text').textContent = '笔记';
-            }
+  /* ---- 本地存储 ---- */
+  function read(key){ try{ return JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ return {}; } }
+  function write(key,val){ localStorage.setItem(key,JSON.stringify(val)); }
+  function poemId(p){ return `${p._type||'unknown'}_${p.title}_${p.author||'unknown'}`; }
+  function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
 
-            // 如果有笔记内容，显示在textarea中
-            if (notes[poemId]) {
-                document.getElementById('note-textarea').value = notes[poemId];
-            } else {
-                document.getElementById('note-textarea').value = '';
-            }
-        }
+  /* ---- 取诗 ---- */
+  async function fetchPoem(type){
+    const url = type ? `${API}/${type}/random` : `${API}/random`;
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('no data');
+    const json = await res.json();
+    return json.data;
+  }
+  // 把任意结构的作品正文展平为可读行：兼容 paragraphs 字符串数组、
+  // content 字符串，以及声律启蒙这类「卷 → 章节 → 段落」嵌套对象。
+  function getPoemLines(poem){
+    if(!poem || typeof poem!=='object') return [];
+    const out=[];
+    const push=s=>{ if(typeof s==='string' && s.trim() && out.length<600) out.push(s.trim()); };
+    const skip=new Set(['title','chapter','paragraphs','content','author','abstract','comment','comments','tags','rhythmic','cipai','_type','_label','_saved']);
+    const walk=v=>{
+      if(typeof v==='string'){ push(v); return; }
+      if(Array.isArray(v)){ v.forEach(walk); return; }
+      if(v && typeof v==='object'){
+        const head=v.chapter||v.title;
+        const hasBody=Array.isArray(v.paragraphs)||Array.isArray(v.content)||typeof v.content==='string';
+        if(typeof head==='string' && head.trim() && hasBody) push('【'+head.trim()+'】');
+        if(Array.isArray(v.paragraphs)) v.paragraphs.forEach(walk);
+        if(v.content!=null) walk(v.content);
+        Object.keys(v).forEach(k=>{ if(!skip.has(k)) walk(v[k]); });
+      }
+    };
+    if(Array.isArray(poem.paragraphs) && poem.paragraphs.length) poem.paragraphs.forEach(walk);
+    else if(poem.paragraphs) walk(poem.paragraphs);
+    else if(poem.content!=null) walk(poem.content);
+    return out;
+  }
+  const isHeadingLine = s => /^【.+】$/.test(s);
 
-        // 处理操作按钮点击
-        function handleAction(action) {
-            if (!currentPoem) return;
+  function showPoem(poem){
+    if(!poem) return;
+    currentPoem = poem;
+    const type = poem._type || currentType || '';
+    $('poemType').textContent = TYPE_LABEL[type] || '诗词';
+    const rhythm = poem.rhythmic || poem.cipai;
+    if(rhythm){ $('poemRhythm').textContent = rhythm; $('poemRhythm').style.display=''; }
+    else $('poemRhythm').style.display='none';
+    $('poemTitle').textContent = poem.title || '无题';
+    $('poemAuthor').textContent = poem.author || '佚名';
+    const lines = getPoemLines(poem);
+    const body = $('poemBody');
+    body.replaceChildren();
+    lines.forEach(l=>{
+      const p=document.createElement('p');
+      if(isHeadingLine(l)){ p.className='chapter-line'; p.textContent=l.slice(1,-1); }
+      else p.textContent=l;
+      body.appendChild(p);
+    });
+    const tags = poem.tags || [];
+    $('poemTags').innerHTML = tags.slice(0,5).map(t=>`<span></span>`).map((el,i)=>{el.textContent=tags[i];return el.outerHTML;}).join('');
+    // 换诗后清空上一首的解读，避免张冠李戴
+    aiSeq++; aiData = null; aiLoading = false;
+    $('aiContent').innerHTML = '<span class="ai-hint">这首尚未解读，点「重新解读」开始</span>';
+    $('aiMeta').textContent = '';
+    $('aiBadge').textContent = '免费通道';
+    updateActions();
+    const paper = $('paper');
+    paper.classList.remove('paper-in'); void paper.offsetWidth; paper.classList.add('paper-in');
+  }
+  async function nextPoem(){
+    const paper = $('paper');
+    paper.classList.add('fade');
+    try{ const p = await fetchPoem(currentType); setTimeout(()=>{showPoem(p);paper.classList.remove('fade');},180); }
+    catch(e){ paper.classList.remove('fade'); toast('取诗失败，请稍后再试'); }
+  }
 
-            const poemId = getPoemId(currentPoem);
-            let storageKey, oppositeKey;
+  /* ---- 操作按钮 ---- */
+  function updateActions(){
+    if(!currentPoem) return;
+    const id = poemId(currentPoem);
+    const likes=read(KEYS.likes), favs=read(KEYS.favorites), notes=read(KEYS.notes);
+    const likeBtn=$('btnLike'), favBtn=$('btnFav');
+    likeBtn.classList.toggle('on',!!likes[id]);
+    likeBtn.querySelector('span').textContent = likes[id]?'已喜欢':'喜欢';
+    favBtn.classList.toggle('on',!!favs[id]);
+    favBtn.querySelector('span').textContent = favs[id]?'已收藏':'收藏';
+    $('btnNote').classList.toggle('on',!!notes[id]);
+  }
+  function toggleStore(key,label){
+    if(!currentPoem) return;
+    const id=poemId(currentPoem), store=read(key);
+    if(store[id]){ delete store[id]; toast('已取消'+label); }
+    else{ store[id]={...currentPoem,_saved:Date.now()}; toast(label+'成功'); }
+    write(key,store); updateActions();
+  }
+  $('btnLike').onclick=()=>toggleStore(KEYS.likes,'喜欢');
+  $('btnFav').onclick=()=>toggleStore(KEYS.favorites,'收藏');
+  $('btnNext').onclick=nextPoem;
+  $('btnShare').onclick=async()=>{
+    if(!currentPoem) return;
+    const txt=`《${currentPoem.title}》 ${currentPoem.author||''}\n\n${getPoemLines(currentPoem).join('\n')}\n\n—— 中国诗词`;
+    try{
+      if(navigator.share){ await navigator.share({title:currentPoem.title,text:txt}); }
+      else{ await navigator.clipboard.writeText(txt); toast('已复制到剪贴板'); }
+    }catch(e){}
+  };
+  $('btnRead').onclick=()=>{
+    if(!('speechSynthesis' in window)){ toast('当前浏览器不支持朗读'); return; }
+    speechSynthesis.cancel();
+    const text=`${currentPoem.title}。${currentPoem.author||''}。${getPoemLines(currentPoem).filter(x=>!isHeadingLine(x)).join('。')}`;
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN'; u.rate=.85;
+    speechSynthesis.speak(u);
+    toast('开始朗读');
+  };
+  $('btnVertical').onclick=()=>{
+    const body=$('poemBody');
+    const vertical=body.classList.toggle('vertical');
+    $('btnVertical').classList.toggle('on',vertical);
+    $('btnVertical').querySelector('span').textContent=vertical?'横排':'竖排';
+  };
 
-            switch (action) {
-                case 'like':
-                    storageKey = STORAGE_KEYS.likes;
-                    oppositeKey = STORAGE_KEYS.dislikes;
-                    break;
-                case 'dislike':
-                    storageKey = STORAGE_KEYS.dislikes;
-                    oppositeKey = STORAGE_KEYS.likes;
-                    break;
-                case 'favorite':
-                    storageKey = STORAGE_KEYS.favorites;
-                    oppositeKey = null;
-                    break;
-            }
+  /* ---- 笔记 ---- */
+  let noteTargetId=null;
+  $('btnNote').onclick=()=>{
+    if(!currentPoem) return;
+    noteTargetId=poemId(currentPoem);
+    const notes=read(KEYS.notes);
+    const rec=notes[noteTargetId];
+    $('noteText').value = rec ? (rec.content||'') : '';
+    $('noteOverlay').classList.add('open');
+    $('noteText').focus();
+  };
+  $('noteCancel').onclick=()=>$('noteOverlay').classList.remove('open');
+  $('noteOverlay').onclick= e=>{ if(e.target===$('noteOverlay')) $('noteOverlay').classList.remove('open'); };
+  $('noteSave').onclick=()=>{
+    const notes=read(KEYS.notes), content=$('noteText').value.trim();
+    if(content) notes[noteTargetId]={content,poem:currentPoem,_saved:Date.now()};
+    else delete notes[noteTargetId];
+    write(KEYS.notes,notes);
+    $('noteOverlay').classList.remove('open');
+    toast(content?'笔记已保存':'笔记已清空');
+    updateActions();
+  };
 
-            if (storageKey) {
-                const data = getStorageData(storageKey);
-                const oppositeData = oppositeKey ? getStorageData(oppositeKey) : null;
+  /* ---- AI 解诗 ---- */
+  function aiConfig(){ try{ return JSON.parse(localStorage.getItem(AI_STORE)||'{}'); }catch(e){ return {}; } }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((resolve,reject)=>{
+      const ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ const ok=document.execCommand('copy'); ta.remove(); ok?resolve():reject(new Error('copy failed')); }
+      catch(e){ ta.remove(); reject(e); }
+    });
+  }
+  function renderAi(){
+    const box=$('aiContent');
+    if(aiLoading){
+      const wrap=document.createElement('div');
+      const spin=document.createElement('span'); spin.className='loading';
+      wrap.append(spin,document.createTextNode('正在解读，稍候片刻…'));
+      box.replaceChildren(wrap);
+      return;
+    }
+    if(!aiData) return;
+    const text=aiData[aiTab];
+    if(text){ box.textContent=text; return; }
+    box.textContent='';
+    const hint=document.createElement('span'); hint.className='ai-hint';
+    hint.textContent='这部分暂无内容，可试试其他标签';
+    box.appendChild(hint);
+  }
+  async function askAI(refresh){
+    if(!currentPoem) return;
+    const seq=++aiSeq;
+    aiLoading=true; aiOpen=true;
+    $('aiPanel').hidden=false;
+    $('btnAI').classList.add('on');
+    $('aiBadge').textContent=refresh?'重新解读':'解读中';
+    $('aiMeta').textContent='';
+    renderAi();
+    // 整首传过去：笔记体（幽梦影等）用 content/comment 字段，后端统一兼容
+    const poem={...currentPoem};
+    if(!poem._type && currentType) poem._type=currentType;
+    const payload={ poem, refresh:!!refresh };
+    const cfg=aiConfig();
+    if(cfg.apiKey) payload.config=cfg;
+    let controller=null, timer=null;
+    try{
+      if(typeof AbortController!=='undefined'){ controller=new AbortController(); timer=setTimeout(()=>controller.abort(),100000); }
+      const res=await fetch('/api/ai/explain',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload),signal:controller?controller.signal:undefined
+      });
+      let json;
+      try{ json=await res.json(); }
+      catch(e){ throw new Error('无法连接 AI 服务，请通过 API 服务地址打开首页（如 http://127.0.0.1:9100/）'); }
+      if(timer) clearTimeout(timer);
+      if(seq!==aiSeq) return;
+      if(!json.ok){
+        const err=json.error;
+        let msg='解读失败';
+        if(typeof err==='string') msg=err;
+        else if(err && typeof err==='object') msg=err.message||err.msg||err.error||JSON.stringify(err).slice(0,160);
+        throw new Error(msg);
+      }
+      aiData=json.data;
+      $('aiBadge').textContent=json.cached?'已缓存':(json.provider==='custom'?'自定义通道':'免费通道');
+      $('aiMeta').textContent=json.cached?'来自本机缓存':(json.provider==='custom'?'由你的免费通道生成':'由 Pollinations 免费通道生成');
+    }catch(e){
+      if(timer) clearTimeout(timer);
+      if(seq!==aiSeq) return;
+      aiData=null;
+      const box=$('aiContent'); box.textContent='';
+      const hint=document.createElement('span'); hint.className='ai-hint';
+      let reason=(e && e.name==='AbortError') ? '等待超时' : (e && e.message);
+      if(e && e.name==='TypeError') reason='无法连接 AI 服务，请通过 http://127.0.0.1:9100/ 打开首页';
+      if(!reason || reason==='[object Object]') reason='未知错误';
+      hint.textContent='解读失败：'+reason+'。可稍后再试，或在设置里填入免费 key。';
+      box.appendChild(hint);
+      $('aiBadge').textContent='未解读';
+    }finally{
+      if(seq===aiSeq){ aiLoading=false; if(aiData) renderAi(); }
+    }
+  }
+  $('btnAI').onclick=()=>{
+    if(aiOpen && !$('aiPanel').hidden){
+      $('aiPanel').hidden=true; aiOpen=false; $('btnAI').classList.remove('on'); return;
+    }
+    aiOpen=true; $('aiPanel').hidden=false; $('btnAI').classList.add('on');
+    if(!aiData && !aiLoading) askAI(false); else renderAi();
+  };
+  $('btnAiClose').onclick=()=>{ $('aiPanel').hidden=true; aiOpen=false; $('btnAI').classList.remove('on'); };
+  $('btnAiRefresh').onclick=()=>askAI(true);
+  $('btnAiCopy').onclick=async()=>{
+    if(!aiData) return;
+    const label={translation:'白话译文',appreciation:'赏析',notes:'字词注释'}[aiTab]||'解读';
+    const text=`《${currentPoem.title}》 ${currentPoem.author||''}\n【${label}】\n${aiData[aiTab]||''}\n\n—— 中国诗词 · AI 解诗`;
+    try{ await copyText(text); toast('已复制到剪贴板'); }
+    catch(e){ toast('复制失败，请手动选择文本'); }
+  };
+  $('aiTabs').addEventListener('click',e=>{
+    const btn=e.target.closest('.ai-tab'); if(!btn) return;
+    document.querySelectorAll('.ai-tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active'); aiTab=btn.dataset.tab; renderAi();
+  });
+  $('btnAiSettings').onclick=()=>{
+    const cfg=aiConfig();
+    $('aiBase').value=cfg.baseUrl||'';
+    $('aiModel').value=cfg.model||'';
+    $('aiKey').value=cfg.apiKey||'';
+    $('aiSettingsOverlay').classList.add('open');
+  };
+  $('aiSetCancel').onclick=()=>$('aiSettingsOverlay').classList.remove('open');
+  $('aiSettingsOverlay').onclick=e=>{ if(e.target===$('aiSettingsOverlay')) $('aiSettingsOverlay').classList.remove('open'); };
+  $('aiSetSave').onclick=()=>{
+    const key=$('aiKey').value.trim(), base=$('aiBase').value.trim(), model=$('aiModel').value.trim();
+    if(key){
+      const cfg={
+        apiKey:key,
+        baseUrl:base||'https://open.bigmodel.cn/api/paas/v4/chat/completions',
+        model:model||'glm-4-flash'
+      };
+      if(!/^https?:\/\//i.test(cfg.baseUrl)){ toast('接口地址需以 http:// 或 https:// 开头'); return; }
+      localStorage.setItem(AI_STORE,JSON.stringify(cfg));
+      toast('AI 通道已保存，下次解读生效');
+    }else{
+      localStorage.removeItem(AI_STORE);
+      toast('已切换回免费通道');
+    }
+    $('aiSettingsOverlay').classList.remove('open');
+  };
+  $('aiSetClear').onclick=()=>{
+    localStorage.removeItem(AI_STORE);
+    $('aiBase').value=''; $('aiModel').value=''; $('aiKey').value='';
+    toast('已清除密钥，使用免费通道');
+  };
 
-                if (data[poemId]) {
-                    // 取消操作
-                    delete data[poemId];
-                    showNotification(`已取消${action === 'like' ? '喜欢' : action === 'dislike' ? '不喜欢' : '收藏'}`, 'info');
-                } else {
-                    // 执行操作
-                    data[poemId] = {
-                        ...currentPoem,
-                        timestamp: new Date().toISOString()
-                    };
-                    
-                    // 如果是喜欢或不喜欢，移除相反的操作
-                    if (oppositeKey && oppositeData[poemId]) {
-                        delete oppositeData[poemId];
-                        setStorageData(oppositeKey, oppositeData);
-                    }
-                    
-                    showNotification(`${action === 'like' ? '喜欢' : action === 'dislike' ? '不喜欢' : '收藏'}成功！`, 'success');
-                }
+  /* ---- 分类 ---- */
+  $('category').addEventListener('click',e=>{
+    const btn=e.target.closest('.cat-btn');
+    if(!btn) return;
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentType=btn.dataset.type;
+    nextPoem();
+  });
 
-                setStorageData(storageKey, data);
-                updateActionButtons();
-                updateCollectionStats();
-            }
+  /* ---- 搜索 ---- */
+  async function doSearch(kw){
+    kw=(kw||'').trim();
+    if(!kw){ $('searchInput').focus(); return; }
+    const box=$('results');
+    box.style.display='block';
+    box.innerHTML='<div class="empty"><span class="loading"></span> 正在检索…</div>';
+    try{
+      const res=await fetch(`${API}/search/${encodeURIComponent(kw)}`);
+      const json=await res.json();
+      const data=json.data||{};
+      const groups=[['tangshi','唐诗'],['songci','宋词'],['songshi','宋诗'],['shijing','诗经']];
+      searchResults=[];
+      groups.forEach(([k,label])=>{
+        (data[k]||[]).forEach(p=>searchResults.push({...p,_type:p._type||k,_label:label}));
+      });
+      renderResults(kw);
+    }catch(e){ box.innerHTML='<div class="empty">检索失败，请稍后重试</div>'; }
+  }
+  function renderResults(kw){
+    const box=$('results');
+    if(!searchResults.length){ box.innerHTML=''; const e=document.createElement('div'); e.className='empty'; e.textContent=`未找到与「${kw}」相关的诗词`; box.appendChild(e); return; }
+    const shown=searchResults.slice(0,60);
+    const head=document.createElement('div');
+    head.className='result-head';
+    const info=document.createElement('span');
+    info.textContent=`找到 ${searchResults.length} 首 · 显示前 ${shown.length} 首`;
+    const close=document.createElement('button');
+    close.id='closeResults'; close.textContent='收起';
+    close.onclick=()=>box.style.display='none';
+    head.append(info,close);
+    const list=document.createElement('div');
+    list.className='result-list';
+    shown.forEach((p,i)=>{
+      const item=document.createElement('div');
+      item.className='result-item';
+      const t=document.createElement('span'); t.className='rt'; t.textContent=p.title||'无题';
+      const prev=document.createElement('span'); prev.className='rp'; prev.textContent=getPoemLines(p).filter(x=>!isHeadingLine(x)).join(' ').slice(0,32);
+      const a=document.createElement('span'); a.className='ra'; a.textContent=(p.author||'佚名')+' · '+p._label;
+      item.append(t,prev,a);
+      item.onclick=()=>{ showPoem(searchResults[i]); $('appreciate').scrollIntoView({behavior:'smooth'}); };
+      list.appendChild(item);
+    });
+    box.replaceChildren(head,list);
+  }
+  $('btnSearch').onclick=()=>doSearch($('searchInput').value);
+  $('searchInput').addEventListener('keydown',e=>{ if(e.key==='Enter') doSearch(e.target.value); });
+  document.querySelectorAll('.hint').forEach(b=>b.onclick=()=>{ $('searchInput').value=b.dataset.kw; doSearch(b.dataset.kw); });
 
-            if (action === 'share') {
-                sharePoem();
-            }
-        }
+  /* ---- 我想：AI 拆词 + 全库检索 ---- */
+  let wishData=null, wishShown=30;
+  function wishStatus(text,isError){
+    const el=$('wishStatus');
+    if(!text){ el.hidden=true; el.textContent=''; return; }
+    el.hidden=false; el.textContent=text;
+    el.style.color=isError?'var(--cinnabar)':'var(--ink-soft)';
+  }
+  function highlightLine(line,words){
+    const frag=document.createDocumentFragment(), marks=[];
+    (words||[]).forEach(w=>{
+      if(!w) return;
+      let from=0;
+      while(true){
+        const i=line.indexOf(w,from);
+        if(i<0) break;
+        marks.push([i,i+w.length]); from=i+w.length;
+      }
+    });
+    if(!marks.length){ frag.appendChild(document.createTextNode(line)); return frag; }
+    marks.sort((a,b)=>a[0]-b[0]);
+    let pos=0;
+    marks.forEach(([s,e])=>{
+      if(s<pos) return;
+      if(s>pos) frag.appendChild(document.createTextNode(line.slice(pos,s)));
+      const m=document.createElement('mark'); m.textContent=line.slice(s,e); frag.appendChild(m);
+      pos=e;
+    });
+    if(pos<line.length) frag.appendChild(document.createTextNode(line.slice(pos)));
+    return frag;
+  }
+  function renderWishWords(data){
+    const box=$('wishWords'); box.replaceChildren();
+    const label=document.createElement('span'); label.className='ww-label'; label.textContent='AI 拆词';
+    box.appendChild(label);
+    data.words.forEach(w=>{
+      const el=document.createElement('span'); el.className='wish-word'; el.textContent=w; box.appendChild(el);
+    });
+    if(data.intent){
+      const intent=document.createElement('span'); intent.className='ww-intent'; intent.textContent=data.intent; box.appendChild(intent);
+    }
+    box.hidden=false;
+  }
+  function renderWishResults(){
+    const box=$('wishResults'); box.replaceChildren();
+    if(!wishData||!wishData.poems.length){
+      const e=document.createElement('div'); e.className='empty'; e.textContent='没有找到相关作品，换个说法试试'; box.appendChild(e); return;
+    }
+    const head=document.createElement('div'); head.className='wish-head';
+    const l=document.createElement('span'); l.textContent=`全库命中 ${wishData.total} 首 · 显示前 ${Math.min(wishShown,wishData.poems.length)} 首`;
+    const r=document.createElement('span'); r.textContent='点开即可阅读';
+    head.append(l,r); box.appendChild(head);
+    const grid=document.createElement('div'); grid.className='wish-grid';
+    wishData.poems.slice(0,wishShown).forEach(p=>{
+      const card=document.createElement('div'); card.className='wish-card';
+      const h=document.createElement('h4'); h.textContent=p.title;
+      const meta=document.createElement('div'); meta.className='wm';
+      meta.textContent=(p.author||'佚名')+' · '+(TYPE_LABEL[p._type]||'诗词');
+      const lines=document.createElement('div'); lines.className='wl';
+      const src=(p.matched&&p.matched.length)?p.matched:(p.paragraphs||[]).slice(0,1);
+      src.forEach(line=>{
+        const d=document.createElement('div'); d.appendChild(highlightLine(line,p.hits||wishData.words)); lines.appendChild(d);
+      });
+      const tags=document.createElement('div'); tags.className='wh';
+      (p.hits||[]).forEach(w=>{ const s=document.createElement('span'); s.textContent=w; tags.appendChild(s); });
+      card.append(h,meta,lines,tags);
+      card.onclick=()=>{ showPoem(p); $('appreciate').scrollIntoView({behavior:'smooth'}); };
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);
+    if(wishShown<wishData.poems.length){
+      const btn=document.createElement('button'); btn.className='act wish-more'; btn.textContent='再看一些';
+      btn.onclick=()=>{ wishShown+=30; renderWishResults(); };
+      box.appendChild(btn);
+    }
+  }
+  async function doWish(){
+    const thought=$('wishInput').value.trim();
+    if(!thought){ wishStatus('先写下你的想法',true); $('wishInput').focus(); return; }
+    $('wishResults').replaceChildren(); $('wishWords').hidden=true;
+    wishData=null; wishShown=30;
+    try{
+      wishStatus('正在理解你的想法…');
+      const cfg=aiConfig();
+      const body={thought}; if(cfg.apiKey) body.config=cfg;
+      const r=await fetch('/api/ai/expand',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
+      });
+      const j=await r.json().catch(()=>({ok:false,error:'返回内容无法解析'}));
+      if(!j.ok) throw new Error(j.error||'拆词失败');
+      if(!j.data||!Array.isArray(j.data.words)||!j.data.words.length) throw new Error('AI 没有给出检索词');
+      renderWishWords(j.data);
+      const words=j.data.words;
+      wishStatus(`正在八部文集中检索「${words.slice(0,3).join('、')}」…`);
+      const sr=await fetch(`/api/wish/search?words=${encodeURIComponent(words.join(','))}&limit=150`);
+      const sj=await sr.json().catch(()=>({success:false,message:'返回内容无法解析'}));
+      if(!sj.success) throw new Error(sj.message||(sj.error&&sj.error.message)||'检索失败');
+      wishData=sj.data; renderWishResults(); wishStatus('');
+    }catch(e){
+      wishStatus('出了点问题：'+(e.message||'未知错误')+'。可稍后再试，或在 AI 面板里填免费 key。',true);
+    }
+  }
+  $('btnWish').onclick=doWish;
+  $('wishInput').addEventListener('keydown',e=>{ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); doWish(); } });
+  document.querySelectorAll('.wish-hint').forEach(b=>b.onclick=()=>{ $('wishInput').value=b.dataset.w; doWish(); });
 
-        // 分享诗词
-        function sharePoem() {
-            if (!currentPoem) return;
-
-            const shareText = `《${currentPoem.title}》${currentPoem.author ? '\n作者：' + currentPoem.author : ''}\n\n${currentPoem.paragraphs ? currentPoem.paragraphs.join('\n') : currentPoem.content || ''}\n\n——来自中文诗词API`;
-            
-            if (navigator.share) {
-                navigator.share({
-                    title: `《${currentPoem.title}》`,
-                    text: shareText
-                }).catch(() => {});
-            } else {
-                // 复制到剪贴板
-                navigator.clipboard.writeText(shareText).then(() => {
-                    showNotification('诗词已复制到剪贴板，可以分享给朋友了！', 'success');
-                });
-            }
-        }
-
-        // 切换笔记显示
-        function toggleNotes() {
-            const notesSection = document.getElementById('notes-section');
-            const noteBtn = document.getElementById('note-btn');
-            
-            if (notesSection.style.display === 'none' || !notesSection.style.display) {
-                notesSection.style.display = 'block';
-                notesSection.scrollIntoView({ behavior: 'smooth' });
-                document.getElementById('note-textarea').focus();
-            } else {
-                notesSection.style.display = 'none';
-            }
-        }
-
-        // 保存笔记
-        function saveNote() {
-            if (!currentPoem) return;
-
-            const poemId = getPoemId(currentPoem);
-            const noteContent = document.getElementById('note-textarea').value.trim();
-            const notes = getStorageData(STORAGE_KEYS.notes);
-
-            if (noteContent) {
-                notes[poemId] = {
-                    content: noteContent,
-                    poem: currentPoem,
-                    timestamp: new Date().toISOString()
-                };
-                showNotification('笔记保存成功！', 'success');
-            } else {
-                delete notes[poemId];
-                showNotification('笔记已清空', 'info');
-            }
-
-            setStorageData(STORAGE_KEYS.notes, notes);
-            updateActionButtons();
-            updateCollectionStats();
-        }
-
-        // 取消笔记编辑
-        function cancelNote() {
-            const notes = getStorageData(STORAGE_KEYS.notes);
-            const poemId = getPoemId(currentPoem);
-            
-            if (notes[poemId]) {
-                document.getElementById('note-textarea').value = notes[poemId].content;
-            } else {
-                document.getElementById('note-textarea').value = '';
-            }
-            
-            document.getElementById('notes-section').style.display = 'none';
-        }
-
-        // 显示通知
-        function showNotification(message, type = 'info') {
-            // 创建通知元素
-            const notification = document.createElement('div');
-            notification.style.cssText = `
-                position: fixed;
-                top: 20px;
-                right: 20px;
-                padding: 1rem 1.5rem;
-                background: ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#3498db'};
-                color: white;
-                border-radius: 8px;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-                z-index: 1000;
-                font-size: 1rem;
-                animation: slideIn 0.3s ease;
-            `;
-            notification.textContent = message;
-
-            // 添加动画样式
-            const style = document.createElement('style');
-            style.textContent = `
-                @keyframes slideIn {
-                    from { transform: translateX(100%); opacity: 0; }
-                    to { transform: translateX(0); opacity: 1; }
-                }
-                @keyframes slideOut {
-                    from { transform: translateX(0); opacity: 1; }
-                    to { transform: translateX(100%); opacity: 0; }
-                }
-            `;
-            document.head.appendChild(style);
-
-            document.body.appendChild(notification);
-
-            // 3秒后自动消失
-            setTimeout(() => {
-                notification.style.animation = 'slideOut 0.3s ease';
-                setTimeout(() => {
-                    document.body.removeChild(notification);
-                }, 300);
-            }, 3000);
-        }
-
-        // 更新收藏统计显示
-        function updateCollectionStats() {
-            const favorites = Object.keys(getStorageData(STORAGE_KEYS.favorites)).length;
-            const likes = Object.keys(getStorageData(STORAGE_KEYS.likes)).length;
-            const notes = Object.keys(getStorageData(STORAGE_KEYS.notes)).length;
-            
-            // 可以在页面某个位置显示这些统计信息
-            const statsText = `收藏: ${favorites} | 喜欢: ${likes} | 笔记: ${notes}`;
-            
-            // 在页面标题中显示统计（可选）
-            if (favorites > 0 || likes > 0 || notes > 0) {
-                document.title = `📚 中文诗词API (${statsText})`;
-            }
-        }
-
-        // 页面加载时获取统计数据
-        document.addEventListener('DOMContentLoaded', async () => {
-            await loadStats();
-            await loadApiDocs();
-            updateCollectionStats();
-            
-            // 自动显示一首随机诗词
-            setTimeout(() => {
-                testRandomPoem();
-            }, 500); // 延迟500ms确保页面完全加载
+  /* ---- 登高摘星 ---- */
+  const AUTHOR_PAGE_SIZE=24;
+  let authorWorks=[], authorPage=1, authorTotalPages=1;
+  async function loadAuthorList(){
+    const type=$('authorType').value, sel=$('authorName');
+    $('authorSummary').textContent='';
+    $('authorWorks').style.display='none';
+    $('authorPager').style.display='none';
+    if(!type){
+      sel.innerHTML='<option value="">请先选择文集</option>';
+      sel.disabled=true; $('btnRandomAuthor').disabled=true; return;
+    }
+    sel.innerHTML='<option value="">正在载入作者…</option>';
+    sel.disabled=true; $('btnRandomAuthor').disabled=true;
+    try{
+      const res=await fetch(`/stats/authors?type=${encodeURIComponent(type)}&limit=50`);
+      const json=await res.json();
+      const authors=(json.data&&json.data.authors)||[];
+      sel.innerHTML='<option value="">选择作者</option>';
+      authors.forEach(a=>{
+        const name=a.name||a.author;
+        const opt=document.createElement('option');
+        opt.value=name;
+        opt.textContent=`${name}（${a.count}首）`;
+        sel.appendChild(opt);
+      });
+      if(authors.length){ sel.disabled=false; $('btnRandomAuthor').disabled=false; }
+      else sel.innerHTML='<option value="">该文集暂无作者数据</option>';
+    }catch(e){
+      sel.innerHTML='<option value="">作者列表加载失败</option>';
+    }
+  }
+  async function loadAuthorWorks(page){
+    const type=$('authorType').value, name=$('authorName').value;
+    if(!type||!name) return;
+    const box=$('authorWorks');
+    box.style.display='grid';
+    box.innerHTML='<div class="empty"><span class="loading"></span> 正在取作品…</div>';
+    $('authorPager').style.display='none';
+    try{
+      let poems=[], total=0, pages=1;
+      if(type==='all'){
+        const res=await fetch(`/author/all/${encodeURIComponent(name)}`);
+        const json=await res.json();
+        const d=json.data||{};
+        Object.keys(d).forEach(k=>{
+          if(Array.isArray(d[k])) d[k].forEach(p=>poems.push({...p,_type:k}));
         });
+        total=poems.length;
+        pages=Math.max(1,Math.ceil(total/AUTHOR_PAGE_SIZE));
+        authorWorks=poems.slice((page-1)*AUTHOR_PAGE_SIZE,page*AUTHOR_PAGE_SIZE);
+      }else{
+        const res=await fetch(`/${type}/author/${encodeURIComponent(name)}?page=${page}&limit=${AUTHOR_PAGE_SIZE}`);
+        const json=await res.json();
+        const d=json.data||{};
+        poems=Array.isArray(d.poems)?d.poems:[];
+        total=d.count||poems.length;
+        pages=d.totalPages||Math.max(1,Math.ceil(total/AUTHOR_PAGE_SIZE));
+        authorWorks=poems.map(p=>({...p,_type:p._type||type}));
+      }
+      authorPage=page; authorTotalPages=pages;
+      renderAuthorWorks();
+    }catch(e){
+      box.innerHTML='<div class="empty">作品加载失败，请重试</div>';
+    }
+  }
+  function renderAuthorWorks(){
+    const box=$('authorWorks');
+    box.replaceChildren();
+    if(!authorWorks.length){
+      const e=document.createElement('div'); e.className='empty'; e.textContent='该作者暂无作品';
+      box.appendChild(e); return;
+    }
+    authorWorks.forEach(p=>{
+      const card=document.createElement('div'); card.className='work-card';
+      const kind=document.createElement('span'); kind.className='wc-type';
+      kind.textContent=TYPE_LABEL[p._type]||'诗词';
+      const h=document.createElement('h4'); h.textContent=p.title||p.chapter||'无题';
+      const prev=document.createElement('p');
+      const lineTexts=getPoemLines(p).filter(x=>!isHeadingLine(x));
+      prev.textContent=lineTexts.join(' ').slice(0,120)||(typeof p.abstract==='string'?p.abstract:'');
+      card.append(kind,h,prev);
+      card.onclick=()=>{ showPoem(p); $('appreciate').scrollIntoView({behavior:'smooth'}); };
+      box.appendChild(card);
+    });
+    const sum=$('authorSummary');
+    sum.replaceChildren();
+    const strong=document.createElement('strong'); strong.textContent=$('authorName').value;
+    sum.append(strong,document.createTextNode(` · 共 ${authorTotalPages} 页，本页 ${authorWorks.length} 首 · 点开即可阅读`));
+    $('pageInfo').textContent=`第 ${authorPage} / ${authorTotalPages} 页`;
+    $('btnPrevPage').disabled=authorPage<=1;
+    $('btnNextPage').disabled=authorPage>=authorTotalPages;
+    $('authorPager').style.display='flex';
+  }
+  $('authorType').onchange=loadAuthorList;
+  $('authorName').onchange=()=>{ if($('authorName').value) loadAuthorWorks(1); };
+  $('btnRandomAuthor').onclick=()=>{
+    const opts=[...$('authorName').options].filter(o=>o.value);
+    if(!opts.length) return;
+    const pick=opts[Math.floor(Math.random()*opts.length)];
+    $('authorName').value=pick.value;
+    loadAuthorWorks(1);
+  };
+  $('btnPrevPage').onclick=()=>loadAuthorWorks(authorPage-1);
+  $('btnNextPage').onclick=()=>loadAuthorWorks(authorPage+1);
 
-        // 加载统计数据
-        async function loadStats() {
-            // 直接使用静态统计数据
-            const statsContainer = document.getElementById('stats-container');
-            const statCards = [
-                {
-                    type: 'tang',
-                    icon: 'fas fa-landmark',
-                    title: '唐诗',
-                    number: '3,200',
-                    desc: '收录唐代诗人作品'
-                },
-                {
-                    type: 'songci',
-                    icon: 'fas fa-music',
-                    title: '宋词',
-                    number: '2,100',
-                    desc: '宋代词人作品，包含词牌名'
-                },
-                {
-                    type: 'songshi',
-                    icon: 'fas fa-book-open',
-                    title: '宋诗',
-                    number: '1,800',
-                    desc: '宋代诗人作品'
-                },
-                {
-                    type: 'classic',
-                    icon: 'fas fa-scroll',
-                    title: '古典文集',
-                    number: '305',
-                    desc: '诗经、论语、楚辞等经典'
-                },
-                {
-                    type: 'total',
-                    icon: 'fas fa-database',
-                    title: '总计',
-                    number: '7,405',
-                    desc: '收录诗词总数'
-                },
-                {
-                    type: 'endpoints',
-                    icon: 'fas fa-plug',
-                    title: '接口数量',
-                    number: '12',
-                    desc: '可用API接口'
-                }
-            ];
-            
-            statsContainer.innerHTML = statCards.map(card => `
-                <div class="stat-card ${card.type}">
-                    <h3><i class="${card.icon}"></i> ${card.title}</h3>
-                    <div class="stat-number">${card.number}</div>
-                    <div class="stat-desc">${card.desc}</div>
-                </div>
-            `).join('');
-        }
+  /* ---- 统计 ---- */
+  async function loadStats(){
+    try{
+      const res=await fetch(`${API}/stats`), json=await res.json(), d=json.data||{};
+      const set=(id,n)=>{ $(id).textContent = (typeof n==='number'? n.toLocaleString() : '—'); };
+      set('sTotal',d.summary&&d.summary.total_poems);
+      set('sTang',d.tangshi&&d.tangshi.total_poems);
+      set('sCi',d.songci&&d.songci.total_poems);
+      set('sShi',d.songshi&&d.songshi.total_poems);
+    }catch(e){}
+  }
 
-        // 加载API文档
-        async function loadApiDocs() {
-            // 直接使用静态API文档数据
-            loadStaticApiDocs();
-        }
-
-        // 加载静态API文档
-        function loadStaticApiDocs() {
-            const apiList = document.getElementById('api-list');
-            
-            const apiData = {
-                sections: [
-                    {
-                        name: '唐诗相关',
-                        endpoints: [
-                            { method: 'GET', path: '/tangshi/random', desc: '获取随机唐诗' },
-                            { method: 'GET', path: '/tangshi/search/:keyword', desc: '搜索唐诗' },
-                            { method: 'GET', path: '/tangshi/:page', desc: '分页获取唐诗' }
-                        ]
-                    },
-                    {
-                        name: '宋词相关',
-                        endpoints: [
-                            { method: 'GET', path: '/songci/random', desc: '获取随机宋词' },
-                            { method: 'GET', path: '/songci/search/:keyword', desc: '搜索宋词' },
-                            { method: 'GET', path: '/songci/:page', desc: '分页获取宋词' }
-                        ]
-                    },
-                    {
-                        name: '搜索功能',
-                        endpoints: [
-                            { method: 'GET', path: '/search/:keyword', desc: '全局搜索诗词' },
-                            { method: 'GET', path: '/author/all/:author', desc: '按作者搜索' },
-                            { method: 'GET', path: '/title/:title', desc: '按标题搜索' }
-                        ]
-                    },
-                    {
-                        name: '经典文集',
-                        endpoints: [
-                            { method: 'GET', path: '/shijing', desc: '诗经' },
-                            { method: 'GET', path: '/lunyu', desc: '论语' },
-                            { method: 'GET', path: '/chuci', desc: '楚辞' }
-                        ]
-                    },
-                    {
-                        name: '系统信息',
-                        endpoints: [
-                            { method: 'GET', path: '/health', desc: '健康检查' },
-                            { method: 'GET', path: '/stats', desc: '统计信息' },
-                            { method: 'GET', path: '/random', desc: '随机诗词' }
-                        ]
-                    }
-                ]
-            };
-            
-            let html = '';
-            apiData.sections.forEach(section => {
-                html += `
-                    <div style="grid-column: 1 / -1; margin-top: 1rem;">
-                        <h3 style="color: #2c3e50; border-left: 4px solid #3498db; padding-left: 1rem;">
-                            ${section.name}
-                        </h3>
-                    </div>
-                `;
-                
-                section.endpoints.forEach(endpoint => {
-                    const fullPath = serverUrl + endpoint.path;
-                    html += `
-                        <div class="api-card">
-                            <span class="api-method ${endpoint.method.toLowerCase()}">${endpoint.method}</span>
-                            <div class="api-path">${fullPath}</div>
-                            <div class="api-desc">${endpoint.desc}</div>
-                            <button onclick="testEndpoint('${endpoint.path}')" 
-                                    style="margin-top: 0.8rem; padding: 0.4rem 0.8rem; background: #ecf0f1; border: 1px solid #bdc3c7; border-radius: 4px; cursor: pointer;">
-                                测试
-                            </button>
-                            <a href="${fullPath}" target="_blank" 
-                               style="margin-left: 0.5rem; padding: 0.4rem 0.8rem; background: #3498db; color: white; border: 1px solid #3498db; border-radius: 4px; cursor: pointer; text-decoration: none;">
-                                访问
-                            </a>
-                        </div>
-                    `;
-                });
-            });
-            
-            apiList.innerHTML = html;
-        }
-
-        // 测试API端点
-        async function testEndpoint(endpoint) {
-            const resultDiv = document.getElementById('test-result');
-            const loader = document.getElementById('loader');
-            
-            // 隐藏名家选择器和诗词网格
-            document.getElementById('poet-selector').style.display = 'none';
-            document.getElementById('poems-grid').style.display = 'none';
-            
-            // 显示加载动画
-            resultDiv.innerHTML = '';
-            loader.style.display = 'block';
-            
-            try {
-                const response = await fetch(endpoint);
-                const data = await response.json();
-                
-                // 隐藏加载动画
-                loader.style.display = 'none';
-                
-                // 格式化JSON显示
-                const formattedJson = JSON.stringify(data, null, 2);
-                
-                // 如果是诗词数据，显示在诗词展示区域
-                if (data.paragraphs || data.content) {
-                    displayPoem(data);
-                } else if (data.poems && data.poems.length > 0) {
-                    displayPoem(data.poems[0]);
-                } else if (data.data && data.data.paragraphs) {
-                    displayPoem(data.data);
-                } else if (data.data && data.data.poems && data.data.poems.length > 0) {
-                    displayPoem(data.data.poems[0]);
-                }
-                
-                // 不显示原始JSON结果，只显示诗词卡片
-                if (!(data.paragraphs || data.content) && 
-                    !data.poems && 
-                    (!data.data || !data.data.paragraphs) && 
-                    (!data.data || !data.data.poems)) {
-                    // 只有在没有诗词数据时才显示JSON
-                    resultDiv.innerHTML = `<pre>${formattedJson}</pre>`;
-                } else {
-                    resultDiv.innerHTML = '';
-                }
-                
-            } catch (error) {
-                loader.style.display = 'none';
-                resultDiv.innerHTML = `
-                    <div style="color: #e74c3c; padding: 1rem; background: #fdf2f2; border-radius: 6px;">
-                        <i class="fas fa-exclamation-circle"></i> 请求失败: ${error.message}
-                    </div>
-                `;
-            }
-        }
-
-        // 随机获取一首诗
-        async function testRandomPoem() {
-            testEndpoint('/random');
-        }
-
-        // 精选的10位名家
-        const famousPoets = [
-            { name: '李白', dynasty: '唐代', type: 'tangshi' },
-            { name: '杜甫', dynasty: '唐代', type: 'tangshi' },
-            { name: '苏轼', dynasty: '宋代', type: 'songci' },
-            { name: '白居易', dynasty: '唐代', type: 'tangshi' },
-            { name: '李清照', dynasty: '宋代', type: 'songci' },
-            { name: '王维', dynasty: '唐代', type: 'tangshi' },
-            { name: '辛弃疾', dynasty: '宋代', type: 'songci' },
-            { name: '陆游', dynasty: '宋代', type: 'songshi' },
-            { name: '杜牧', dynasty: '唐代', type: 'tangshi' },
-            { name: '柳宗元', dynasty: '唐代', type: 'tangshi' }
-        ];
-
-        let selectedPoet = null;
-
-        // 显示名家选择器
-        function showFamousPoets() {
-            const selector = document.getElementById('poet-selector');
-            const grid = document.getElementById('poet-grid');
-            const poemsGrid = document.getElementById('poems-grid');
-            const resultDiv = document.getElementById('test-result');
-            const poemCard = document.getElementById('poem-card');
-            
-            // 清空之前的内容
-            grid.innerHTML = '';
-            poemsGrid.innerHTML = '';
-            poemsGrid.style.display = 'none';
-            resultDiv.innerHTML = '';
-            poemCard.style.display = 'none';  // 隐藏主诗词卡片
-            
-            // 生成名家按钮
-            famousPoets.forEach((poet, index) => {
-                const btn = document.createElement('button');
-                btn.className = 'poet-btn';
-                btn.innerHTML = `
-                    <div style="font-size: 1.1rem; font-weight: bold;">${poet.name}</div>
-                    <div style="font-size: 0.8rem; color: #666; margin-top: 0.2rem;">${poet.dynasty}</div>
-                `;
-                btn.onclick = () => selectPoet(poet, btn);
-                
-                // 不再自动选中第一个，让用户手动选择
-                
-                grid.appendChild(btn);
-            });
-            
-            // 显示选择器
-            selector.style.display = selector.style.display === 'none' ? 'block' : 'none';
-            
-            if (selector.style.display === 'none') {
-                poemsGrid.style.display = 'none';
-            }
-        }
-
-        // 选择名家并获取作品
-        async function selectPoet(poet, btnElement) {
-            // 更新选中状态
-            document.querySelectorAll('.poet-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            btnElement.classList.add('active');
-            
-            selectedPoet = poet;
-            
-            // 获取该名家的10首作品
-            await getPoetWorks(poet);
-        }
-
-        // 获取名家作品
-        async function getPoetWorks(poet) {
-            const loader = document.getElementById('loader');
-            const resultDiv = document.getElementById('test-result');
-            const poemCard = document.getElementById('poem-card');
-            const poemsGrid = document.getElementById('poems-grid');
-            
-            // 显示加载动画
-            loader.style.display = 'block';
-            resultDiv.innerHTML = '';
-            poemsGrid.innerHTML = '';
-            poemsGrid.style.display = 'none';
-            poemCard.style.display = 'none';
-            
-            try {
-                // 使用高级搜索API按作者搜索
-                let dynasty = '';
-                let type = '';
-                
-                if (poet.type === 'tangshi') {
-                    dynasty = 'tang';
-                    type = '';
-                } else if (poet.type === 'songci') {
-                    dynasty = 'song';
-                    type = 'ci';
-                } else if (poet.type === 'songshi') {
-                    dynasty = 'song';
-                    type = '';
-                } else {
-                    dynasty = 'tang';
-                    type = '';
-                }
-                
-                const endpoint = `/advanced/search?author=${encodeURIComponent(poet.name)}&dynasty=${dynasty}&type=${type}&limit=20`;
-                
-                console.log(`正在获取${poet.name}的作品，API端点: ${endpoint}`);
-                
-                const response = await fetch(endpoint);
-                const data = await response.json();
-                
-                console.log(`${poet.name}API响应:`, data);
-                
-                loader.style.display = 'none';
-                
-                let poems = [];
-                
-                // 根据高级搜索API响应结构解析数据
-                if (data.success && data.data) {
-                    if (data.data.results && Array.isArray(data.data.results)) {
-                        poems = data.data.results;
-                    } else if (Array.isArray(data.data)) {
-                        poems = data.data;
-                    } else if (data.data) {
-                        poems = [data.data];
-                    }
-                } else if (data.results && Array.isArray(data.results)) {
-                    poems = data.results;
-                } else if (Array.isArray(data)) {
-                    poems = data;
-                } else if (data && data.length) {
-                    poems = data;
-                }
-                
-                console.log(`解析到的${poet.name}作品数量: ${poems.length}`);
-                
-                if (poems.length === 0) {
-                    resultDiv.innerHTML = `
-                        <div style="text-align: center; padding: 2rem; color: #666;">
-                            <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-                            <p>未找到${poet.name}的作品</p>
-                            <div style="font-size: 0.9rem; margin-top: 1rem;">
-                                <p>API响应示例：</p>
-                                <pre style="text-align: left; font-size: 0.8rem; background: #f8f9fa; padding: 1rem; border-radius: 4px;">${JSON.stringify(data, null, 2)}</pre>
-                            </div>
-                        </div>
-                    `;
-                    return;
-                }
-                
-                // 在第一个卡片中显示诗歌列表
-                let html = `
-                    <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
-                        <h2 style="margin-bottom: 1rem; color: var(--primary-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 0.5rem;">
-                            <i class="fas fa-feather"></i> ${poet.name} 作品集
-                        </h2>
-                        <div style="max-height: 400px; overflow-y: auto;">
-                `;
-                
-                poems.forEach((poem, index) => {
-                    // 为每首诗词添加缺失的元数据
-                    if (!poem._type) {
-                        poem._type = poet.type;
-                    }
-                    if (!poem.author) {
-                        poem.author = poet.name;
-                    }
-                    
-                    // 根据不同类型处理标题字段
-                    if (!poem.title) {
-                        if (poem.name) {
-                            poem.title = poem.name;
-                        } else if (poem.rhythmic && poet.type === 'songci') {
-                            // 宋词可能有词牌名
-                            poem.title = poem.rhythmic;
-                        } else if (poem.chapter) {
-                            // 诗经等可能有章节名
-                            poem.title = poem.chapter;
-                        } else {
-                            poem.title = `无题${index + 1}`;
-                        }
-                    }
-                    
-                    html += `
-                        <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;" 
-                             onmouseover="this.style.background='#e9ecef'" 
-                             onmouseout="this.style.background='#f8f9fa'"
-                             onclick="displayFullPoem(${JSON.stringify(poem).replace(/"/g, '&quot;')})">
-                            <div style="font-weight: bold; color: #2c3e50; margin-bottom: 0.5rem;">
-                                ${index + 1}. ${poem.title}
-                            </div>
-                            <div style="font-size: 0.9rem; color: #666; line-height: 1.4;">
-                                ${getContentPreview(poem)}
-                            </div>
-                        </div>
-                    `;
-                    
-                    console.log(`处理${poet.name}的第${index + 1}首诗词:`, poem.title);
-                });
-                
-                html += `
-                        </div>
-                    </div>
-                `;
-                
-                resultDiv.innerHTML = html;
-                console.log(`成功在第一个卡片中显示${poems.length}首诗词列表`);
-                
-            } catch (error) {
-                console.error(`获取${poet.name}作品时出错:`, error);
-                loader.style.display = 'none';
-                resultDiv.innerHTML = `
-                    <div style="text-align: center; padding: 2rem; color: #e74c3c;">
-                        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
-                        <p>加载${poet.name}作品失败: ${error.message}</p>
-                    </div>
-                `;
-            }
-        }
-
-        // 创建单个诗词卡片
-        function createPoemCard(poem, poet) {
-            const poemId = getPoemId(poem);
-            const poemText = poem.paragraphs ? poem.paragraphs.join('\n') : poem.content || '';
-            const dynasty = poet.type === 'tangshi' ? '唐代' : '宋代';
-            
-            // 创建卡片元素
-            const cardDiv = document.createElement('div');
-            cardDiv.className = 'poem-card-small';
-            
-            // 标题
-            const titleDiv = document.createElement('div');
-            titleDiv.className = 'poem-title';
-            titleDiv.textContent = poem.title || '无题';
-            
-            // 作者信息
-            const authorDiv = document.createElement('div');
-            authorDiv.className = 'poem-author';
-            authorDiv.innerHTML = `
-                ${poem.author || poet.name}
-                <span class="poem-dynasty">${dynasty}</span>
-            `;
-            
-            // 内容
-            const contentDiv = document.createElement('div');
-            contentDiv.className = 'poem-content';
-            contentDiv.textContent = poemText;
-            
-            // 操作按钮
-            const actionsDiv = document.createElement('div');
-            actionsDiv.className = 'poem-actions';
-            
-            const likeBtn = document.createElement('button');
-            likeBtn.className = 'action-btn like';
-            likeBtn.innerHTML = '<i class="fas fa-heart"></i>';
-            likeBtn.onclick = (e) => {
-                e.stopPropagation();
-                handleQuickAction('like', poem);
-            };
-            
-            const favoriteBtn = document.createElement('button');
-            favoriteBtn.className = 'action-btn favorite';
-            favoriteBtn.innerHTML = '<i class="fas fa-star"></i>';
-            favoriteBtn.onclick = (e) => {
-                e.stopPropagation();
-                handleQuickAction('favorite', poem);
-            };
-            
-            actionsDiv.appendChild(likeBtn);
-            actionsDiv.appendChild(favoriteBtn);
-            
-            // 组装卡片
-            cardDiv.appendChild(titleDiv);
-            cardDiv.appendChild(authorDiv);
-            cardDiv.appendChild(contentDiv);
-            cardDiv.appendChild(actionsDiv);
-            
-            // 点击事件
-            cardDiv.onclick = () => displayFullPoem(poem);
-            
-            return cardDiv.outerHTML;
-        }
-
-        // 快速操作（在卡片中）
-        function handleQuickAction(action, poem) {
-            currentPoem = poem;
-            handleAction(action);
-        }
-
-        // 显示完整诗词
-        function displayFullPoem(poem) {
-            // 隐藏小卡片网格
-            document.getElementById('poems-grid').style.display = 'none';
-            
-            currentPoem = poem;
-            displayPoem(poem);
-            
-            // 滚动到诗词卡片
-            const card = document.getElementById('poem-card');
-            card.style.display = 'block';
-            card.scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // 显示诗词
-        function displayPoem(poem) {
-            const card = document.getElementById('poem-card');
-            const title = document.getElementById('display-title');
-            const author = document.getElementById('display-author');
-            const content = document.getElementById('display-content');
-            
-            // 设置当前诗词
-            currentPoem = poem;
-            
-            // 滚动到诗词展示区域
-            card.style.display = 'block';
-            card.scrollIntoView({ behavior: 'smooth' });
-            
-            // 设置标题 - 支持不同类型的诗词
-            let displayTitle = poem.title;
-            if (!displayTitle) {
-                if (poem.rhythmic && poet.type === 'songci') {
-                    displayTitle = poem.rhythmic;
-                } else if (poem.chapter) {
-                    displayTitle = poem.chapter;
-                } else if (poem.name) {
-                    displayTitle = poem.name;
-                } else {
-                    displayTitle = '无题';
-                }
-            }
-            title.textContent = displayTitle;
-            
-            if (poem.author) {
-                let authorText = `作者：${poem.author}`;
-                
-                // 添加朝代信息
-                let dynasty = '';
-                if (poem._type === 'tangshi') {
-                    dynasty = '唐代';
-                } else if (poem._type === 'songci' || poem._type === 'songshi') {
-                    dynasty = '宋代';
-                } else if (poem._type === 'shijing') {
-                    dynasty = '先秦';
-                } else if (poem._type === 'lunyu') {
-                    dynasty = '春秋';
-                } else if (poem._type === 'chuci') {
-                    dynasty = '战国';
-                }
-                
-                author.innerHTML = authorText;
-                if (dynasty) {
-                    author.innerHTML += ` <span class="poem-dynasty">${dynasty}</span>`;
-                }
-                
-                if (poem.rhythmic) {
-                    author.innerHTML += ` · 词牌：${poem.rhythmic}`;
-                }
-                if (poem.type) {
-                    author.innerHTML += ` · 类型：${getTypeName(poem.type)}`;
-                }
-            } else {
-                author.textContent = poem.chapter ? `章节：${poem.chapter}` : '';
-            }
-            
-            // 处理内容 - 支持不同类型的诗词
-            let poemText = '';
-            if (poem.paragraphs && Array.isArray(poem.paragraphs) && poem.paragraphs.length > 0) {
-                poemText = poem.paragraphs.join('\n');
-            } else if (poem.content) {
-                poemText = poem.content;
-            } else if (poem.body) {
-                poemText = poem.body;
-            } else if (poem.text) {
-                poemText = poem.text;
-            } else if (poem.section && poem.chapter) {
-                // 诗经等可能有章节
-                poemText = `${poem.section}\n${poem.chapter}`;
-            } else if (poem.chapter) {
-                poemText = poem.chapter;
-            } else {
-                poemText = '暂无内容';
-            }
-            
-            // 格式化诗词内容（添加适当的换行和空格）
-            content.textContent = poemText;
-            
-            // 隐藏笔记区域
-            document.getElementById('notes-section').style.display = 'none';
-            
-            // 更新操作按钮状态
-            updateActionButtons();
-            
-            // 添加动画效果
-            card.style.animation = 'fadeIn 0.5s ease';
-            setTimeout(() => {
-                card.style.animation = '';
-            }, 500);
-        }
-
-        // 添加淡入动画
-        const fadeStyle = document.createElement('style');
-        fadeStyle.textContent = `
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(20px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-        `;
-        document.head.appendChild(fadeStyle);
-
-        // 获取类型名称
-        function getTypeName(type) {
-            const typeMap = {
-                'tangshi': '唐诗',
-                'songci': '宋词',
-                'songshi': '宋诗',
-                'shijing': '诗经',
-                'lunyu': '论语',
-                'chuci': '楚辞'
-            };
-            return typeMap[type] || type;
-        }
-
-        // 获取诗词内容预览
-        function getContentPreview(poem) {
-            let content = '';
-            
-            // 尝试不同的内容字段
-            if (poem.paragraphs && Array.isArray(poem.paragraphs) && poem.paragraphs.length > 0) {
-                content = poem.paragraphs.slice(0, 2).join('，') + '...';
-            } else if (poem.content) {
-                content = poem.content.substring(0, 50) + '...';
-            } else if (poem.body) {
-                content = poem.body.substring(0, 50) + '...';
-            } else if (poem.text) {
-                content = poem.text.substring(0, 50) + '...';
-            } else if (poem.chapter && poem.section) {
-                // 诗经等可能有章节信息
-                content = `${poem.section} ${poem.chapter}`.substring(0, 50) + '...';
-            } else {
-                content = '暂无内容预览';
-            }
-            
-            return content;
-        }
-
-        // 换一首诗
-        function showAnother() {
-            testRandomPoem();
-        }
-
-        // 复制API路径
-        function copyPath(path) {
-            navigator.clipboard.writeText(serverUrl + path).then(() => {
-                alert('已复制到剪贴板: ' + path);
-            });
-        }
-    </script>
+  /* ---- 初始化 ---- */
+  document.addEventListener('DOMContentLoaded',()=>{
+    loadStats();
+    nextPoem();
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中华诗词API - API文档</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Serif SC', serif; background: #FAF7F0; color: #2C2416; line-height: 1.7; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 24px; }
+        .header { background: linear-gradient(175deg, #3D3226 0%, #2C2416 100%); color: #FAF7F0; padding: 3rem 0; text-align: center; margin-bottom: 2rem; }
+        .header h1 { font-size: 2.5rem; font-family: 'Ma Shan Zheng', cursive; }
+        .header p { opacity: 0.6; margin-top: 8px; }
+        .back-link { display: inline-block; margin-bottom: 2rem; padding: 8px 16px; background: rgba(255,255,255,0.1); color: #FAF7F0; text-decoration: none; border-radius: 20px; }
+        .section { background: white; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .section h2 { color: #2C2416; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 2px solid #C53D2E; }
+        .endpoint { background: #F8F9FA; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; border-left: 4px solid #3D5A80; }
+        .method { display: inline-block; padding: 4px 12px; background: #27ae60; color: white; border-radius: 4px; font-size: 12px; font-weight: bold; margin-right: 8px; }
+        .path { font-family: 'Courier New', monospace; background: #1A1510; color: #E8E0D5; padding: 8px 12px; border-radius: 4px; display: inline-block; margin: 8px 0; }
+        .desc { color: #5B4B3A; margin: 8px 0; }
+        .example { background: #F8F9FA; border-radius: 6px; padding: 1rem; margin-top: 8px; font-size: 13px; }
+        .example strong { color: #3D5A80; }
+        code { background: #E8E0D5; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-book"></i> 中华诗词API - 完整API文档</h1>
+            <p>所有可用端点的详细说明、参数和使用示例</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> 返回首页</a>
+
+        <!-- 核心功能 -->
+        <div class="section">
+            <h2><i class="fas fa-star"></i> 核心功能</h2>
+            
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <strong>随机获取一首诗词</strong>
+                <div class="path">GET /api/random</div>
+                <p class="desc">返回一首随机诗词（从所有类型中）</p>
+                <div class="example">
+                    <strong>示例：</strong><br>
+                    <code>curl http://192.168.192.1:9100/api/random</code>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <strong>按类型随机获取</strong>
+                <div class="path">GET /api/{type}/random</div>
+                <p class="desc">返回指定类型的随机诗词</p>
+                <p class="desc"><strong>支持的类型：</strong>tangshi, songci, songshi, nalan, yuanqu, caocao, wudai, youmengying, shuimo, yuding, shijing, lunyu, chuci, mengxue, sishuwujing</p>
+                <div class="example">
+                    <strong>示例：</strong><br>
+                    <code>curl http://192.168.192.1:9100/api/nalan/random</code><br>
+                    <code>curl http://192.168.192.1:9100/api/yuanqu/random</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- 作者查询 -->
+        <div class="section">
+            <h2><i class="fas fa-user"></i> 作者查询</h2>
+            
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <strong>获取作者列表</strong>
+                <div class="path">GET /api/{type}</div>
+                <p class="desc">返回指定类型的所有作者及其作品数量</p>
+                <div class="example">
+                    <strong>示例：</strong><br>
+                    <code>curl http://192.168.192.1:9100/api/tangshi</code><br>
+                    <code>curl http://192.168.192.1:9100/api/nalan</code>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <strong>获取作者作品</strong>
+                <div class="path">GET /api/{type}?author={作者名}</div>
+                <p class="desc">返回指定作者的所有作品</p>
+                <div class="example">
+                    <strong>示例：</strong><br>
+                    <code>curl "http://192.168.192.1:9100/api/tangshi?author=李白"</code><br>
+                    <code>curl "http://192.168.192.1:9100/api/nalan?author=纳兰性德"</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计分析 -->
+        <div class="section">
+            <h2><i class="fas fa-chart-bar"></i> 统计分析</h2>
+            
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <strong>获取统计数据</strong>
+                <div class="path">GET /api/stats</div>
+                <p class="desc">返回各类型诗词的数量统计</p>
+                <div class="example">
+                    <strong>示例：</strong><br>
+                    <code>curl http://192.168.192.1:9100/api/stats</code>
+                </div>
+            </div>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <strong>健康检查</strong>
+                <div class="path">GET /health</div>
+                <p class="desc">返回服务健康状态</p>
+                <div class="example">
+                    <strong>示例：</strong><br>
+                    <code>curl http://192.168.192.1:9100/health</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- 响应格式 -->
+        <div class="section">
+            <h2><i class="fas fa-code"></i> 响应格式</h2>
+            <pre style="background: #1A1510; color: #E8E0D5; padding: 1.5rem; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5;">
+<button class="btn btn-primary" onclick="getRandomPoem()">
+    <i class="fas fa-dice"></i> 随机一首
+</button>
+<button class="btn btn-secondary" id="random-author-btn" onclick="getRandomPoemByAuthor()" disabled>
+    <i class="fas fa-user"></i> 随机作者
+</button>

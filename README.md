@@ -27,6 +27,20 @@ bash install.sh
 npm install
 ```
 
+### 准备数据
+
+诗词数据（约 33 万首）体量大，**不随本仓库分发**，需要单独拉取到 `data/` 目录：
+
+```bash
+# 从上游仓库克隆数据（首次）
+git clone https://github.com/chinese-poetry/chinese-poetry.git data
+
+# 后续更新
+cd data && git pull
+```
+
+也可运行项目内的 `download_poetry_data_api.sh` 或 `sync-data` 接口同步。数据目录已加入 `.gitignore`，不会被提交。
+
 ### 启动服务
 ```bash
 # 方法1: 一键安装（推荐）
@@ -94,6 +108,37 @@ GET /stats/authors           # 作者排行
 GET /stats/words             # 高频词汇
 GET /daily                   # 每日推荐
 ```
+
+### 🤖 AI 解诗（免费）
+
+首页「AI 解诗」可对当前诗词生成白话译文、赏析与字词注释，一次调用返回三段结果，并缓存到 `.cache/ai-explain.json`（同一首不再重复请求）。
+
+- 默认通道：Pollinations 匿名接口，无需注册和密钥；约 45 秒/次，服务端自动排队
+- 更快更稳：在面板的「通道设置」里填入 OpenAI 兼容接口，例如智谱 GLM-4-Flash（永久免费）
+- 服务端也可用环境变量 `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` 统一配置
+- 接口示例：
+
+```bash
+POST /api/ai/explain
+{"poem":{"title":"静夜思","author":"李白","_type":"tangshi","paragraphs":["床前明月光，疑是地上霜。"]}}
+```
+
+### 💭 我想（AI 拆词 + 全库检索）
+
+首页「我想」把一句想法（如"流光，想找个做笔名的出处"）交给 AI 拆成多个检索词，再在八个文集（唐诗、宋词、宋诗、诗经、论语、楚辞、蒙学、幽梦影）全文检索，按"原词命中 > 多词命中 > 标题命中"排序，高亮命中的句子，点卡片即可阅读原文。
+
+- 复用 AI 解诗的免费通道与限流队列，拆词结果同样落盘缓存
+- 全库检索约 0.6 秒，结果按词组合缓存；每次最多返回 150 首，前端可继续加载
+- 接口示例：
+
+```bash
+POST /api/ai/expand
+{"thought":"流光，想找个做笔名的出处"}
+
+GET /api/wish/search?words=流光,韶光,光阴&limit=100
+```
+
+> 说明：这是字面检索（含 AI 同义扩展），不是语义向量检索——"白驹过隙"这类完全不含共同字的意象暂时找不到。
 
 ## 📋 完整API文档
 

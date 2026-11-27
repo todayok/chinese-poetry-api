@@ -73,6 +73,10 @@ app.use('/data', express.static(path.join(__dirname, 'data'), {
 const syncDataRouter = require('./api/sync-data');
 app.use('/api/sync-data', syncDataRouter);
 
+// AI 解诗接口（白话译文 / 赏析 / 字词注释）
+const aiExplainRouter = require('./api/ai-explain');
+app.use('/api/ai', aiExplainRouter);
+
 
 
 // 请求日志中间件
@@ -1351,6 +1355,65 @@ app.get('/search/:keyword', (req, res) => {
                   results.songshi.length + results.shijing.length;
   
   res.json(successResponse(results, `搜索"${keyword}"找到${results.total}个结果`));
+});
+
+// ==================== 「我想」全库检索 ====================
+// AI 把想法拆成检索词后，在八个文集里逐词全文匹配，按命中强度排序。
+function wishLines(poem) {
+  const out = [];
+  const push = s => { if (typeof s === 'string' && s.trim() && out.length < 600) out.push(s.trim()); };
+  const skip = new Set(['title', 'chapter', 'author', 'abstract', 'comment', 'comments', 'tags', 'rhythmic', 'cipai', '_type', '_timestamp', 'id']);
+  const walk = v => {
+    if (typeof v === 'string') { push(v); return; }
+    if (Array.isArray(v)) { v.forEach(walk); return; }
+    if (v && typeof v === 'object') Object.keys(v).forEach(k => { if (!skip.has(k)) walk(v[k]); });
+  };
+  if (Array.isArray(poem.paragraphs) && poem.paragraphs.length) poem.paragraphs.forEach(walk);
+  else if (poem.paragraphs) walk(poem.paragraphs);
+  else if (poem.content != null) walk(poem.content);
+  return out;
+}
+const wishCache = new Map();
+app.get('/api/wish/search', (req, res) => {
+  const words = String(req.query.words || '').split(/[,，|]/).map(s => s.trim()).filter(s => s && s.length <= 12).slice(0, 10);
+  if (!words.length) return res.status(400).json(errorResponse('缺少检索词'));
+  const limit = Math.min(200, parseInt(req.query.limit) || 100);
+  const ck = words.slice().sort().join('|') + '#' + limit;
+  if (wishCache.has(ck)) {
+    const cached = wishCache.get(ck);
+    return res.json(successResponse(cached, `全库找到${cached.total}首相关作品（缓存）`));
+  }
+  const t0 = Date.now();
+  const datasets = {
+    tangshi: tangPoems, songci: songCi, songshi: songShi, shijing: shijing,
+    lunyu: lunyu, chuci: chuci, mengxue: mengxue, youmengying: youmengying
+  };
+  const results = [];
+  Object.keys(datasets).forEach(type => {
+    (datasets[type] || []).forEach(p => {
+      const title = typeof p.title === 'string' ? p.title : (typeof p.chapter === 'string' ? p.chapter : '');
+      const author = typeof p.author === 'string' ? p.author : '';
+      const lines = wishLines(p);
+      if (!lines.length && !title && !author) return;
+      const all = title + '\n' + author + '\n' + lines.join('\n');
+      const hits = words.filter(w => all.includes(w));
+      if (!hits.length) return;
+      const matched = lines.filter(l => words.some(w => l.includes(w))).slice(0, 3);
+      const score = hits.length * 10
+        + (words[0] && all.includes(words[0]) ? 12 : 0)
+        + words.filter(w => title.includes(w)).length * 8
+        + words.filter(w => author.includes(w)).length * 3;
+      results.push({
+        title: title || '无题', author: author || '佚名', _type: type,
+        paragraphs: lines, hits, matched, score
+      });
+    });
+  });
+  results.sort((a, b) => b.score - a.score);
+  const data = { words, total: results.length, poems: results.slice(0, limit) };
+  if (wishCache.size > 50) wishCache.delete(wishCache.keys().next().value);
+  wishCache.set(ck, data);
+  res.json(successResponse(data, `全库找到${data.total}首相关作品，用时${((Date.now() - t0) / 1000).toFixed(2)}秒`));
 });
 
 // 通用搜索接口
